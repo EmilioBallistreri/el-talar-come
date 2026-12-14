@@ -40,6 +40,5 @@ export interface Business {
   mapsQuery: string;
   logo: string;
   logoFit?: 'cover' | 'contain' | 'zoom';
-  images: string[];
   highlight?: string;
 }

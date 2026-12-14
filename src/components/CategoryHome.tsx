@@ -52,7 +52,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
         </h1>
         <p className="mt-3.5 text-sm sm:text-base text-[#57534E] leading-relaxed">
           Elegí una categoría para explorar los comercios gastronómicos y heladerías
-          de El Talar de Mendiolaza con fotos reales, horarios y ubicación.
+          de El Talar de Mendiolaza con horarios, oferta y ubicación.
         </p>
 
         {/* Quick Search Trigger */}
@@ -150,7 +150,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
             </h3>
             <p className="text-xs sm:text-sm text-[#57534E] mt-1 leading-relaxed max-w-xl">
               Todos los locales incluidos pertenecen a El Talar de Mendiolaza y su acceso
-              inmediato, con galería de imágenes, horarios y enlace directo a Google Maps.
+              inmediato, con sus especialidades, horarios y enlace directo a Google Maps.
             </p>
           </div>
         </div>

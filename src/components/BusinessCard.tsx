@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Clock, Heart, MapPin, ArrowUpRight, Images } from 'lucide-react';
+import React from 'react';
+import { Clock, Heart, MapPin, ArrowUpRight } from 'lucide-react';
 import { Business } from '../types';
 import { SERVICE_LABELS } from '../data/businesses';
 import { BusinessLogo } from './BusinessLogo';
@@ -17,80 +17,45 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
   onToggleFavorite,
   onSelect,
 }) => {
-  const [imgError, setImgError] = useState(false);
-  const coverImage = !imgError && business.images.length > 0 ? business.images[0] : null;
-
   return (
     <article
       onClick={() => onSelect(business)}
       className="group bg-white border border-[#E7E5E0] hover:border-[#18181B] rounded-xl overflow-hidden transition-all duration-200 hover:shadow-[0_8px_28px_rgba(24,24,27,0.06)] cursor-pointer flex flex-col justify-between"
     >
-      {/* Top Venue Photo + Overlapping Logo Badge */}
-      <div className="relative">
-        <div className="relative aspect-[16/10] w-full bg-[#F3F1EC] overflow-hidden border-b border-[#F0EFEA]">
-          {coverImage ? (
-            <img
-              src={coverImage}
-              alt={`Fotografía de ${business.name}`}
-              loading="lazy"
-              onError={() => setImgError(true)}
-              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#F5F4F0] to-[#EAE6DD] flex flex-col items-center justify-center p-5 text-center">
-              <span className="text-[10px] uppercase tracking-[0.18em] text-[#78716C]">
-                {business.rubro}
-              </span>
-              <span className="mt-1 text-xs text-[#A8A29E]">
-                El Talar de Mendiolaza
-              </span>
-            </div>
-          )}
+      {/* Top Minimalist Brand Logo Showcase */}
+      <div className="relative h-44 w-full bg-gradient-to-b from-[#F7F6F2] to-[#EFECE5] border-b border-[#EAE7DF] flex items-center justify-center p-6">
+        <BusinessLogo
+          src={business.logo}
+          name={business.name}
+          fit={business.logoFit}
+          size="xl"
+          className="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+        />
 
-          {/* Photo count badge (bottom-right so it never touches the logo) */}
-          {coverImage && business.images.length > 1 && (
-            <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#18181B]/70 backdrop-blur-sm text-white text-[11px] font-medium">
-              <Images className="w-3 h-3" strokeWidth={1.75} />
-              <span>{business.images.length}</span>
-            </div>
-          )}
-
-          {/* Floating Favorite Button */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleFavorite(business.id);
-            }}
-            aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
-            className={`absolute top-2.5 right-2.5 p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer ${
-              isFavorite
-                ? 'bg-white/95 text-[#8C5A3C] shadow-sm'
-                : 'bg-white/85 text-[#57534E] hover:bg-white hover:text-[#18181B]'
-            }`}
-          >
-            <Heart
-              className="w-4 h-4"
-              strokeWidth={1.75}
-              fill={isFavorite ? 'currentColor' : 'none'}
-            />
-          </button>
-        </div>
-
-        {/* Crisp Brand Logo Badge overlapping bottom-left */}
-        <div className="absolute -bottom-6 left-5 z-10">
-          <BusinessLogo
-            src={business.logo}
-            name={business.name}
-            fit={business.logoFit}
-            size="md"
-            className="ring-2 ring-white shadow-md"
+        {/* Floating Favorite Button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorite(business.id);
+          }}
+          aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+          className={`absolute top-3 right-3 p-2 rounded-full border transition-colors cursor-pointer ${
+            isFavorite
+              ? 'bg-white border-[#8C5A3C]/25 text-[#8C5A3C] shadow-sm'
+              : 'bg-white/85 border-[#E7E5E0] text-[#78716C] hover:bg-white hover:text-[#18181B]'
+          }`}
+        >
+          <Heart
+            className="w-4 h-4"
+            strokeWidth={1.75}
+            fill={isFavorite ? 'currentColor' : 'none'}
           />
-        </div>
+        </button>
       </div>
 
       {/* Card Content */}
-      <div className="px-5 pb-5 pt-9 sm:px-6 sm:pb-6 sm:pt-9 flex-1 flex flex-col justify-between">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
           <span className="text-[11px] uppercase tracking-[0.14em] text-[#8C5A3C] font-medium block">
             {business.rubro}

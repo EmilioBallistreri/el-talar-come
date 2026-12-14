@@ -1,7 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
-  ChevronLeft,
-  ChevronRight,
   Clock,
   ExternalLink,
   Heart,
@@ -29,26 +27,10 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
   onClose,
   onToggleFavorite,
 }) => {
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-
-  useEffect(() => {
-    setActiveImageIndex(0);
-  }, [business?.id]);
-
   useEffect(() => {
     if (!business) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (business.images.length > 1) {
-        if (e.key === 'ArrowRight') {
-          setActiveImageIndex((i) => (i + 1) % business.images.length);
-        }
-        if (e.key === 'ArrowLeft') {
-          setActiveImageIndex(
-            (i) => (i - 1 + business.images.length) % business.images.length
-          );
-        }
-      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
@@ -61,20 +43,6 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
   if (!business) return null;
 
   const mapsUrl = buildGoogleMapsUrl(business.mapsQuery);
-  const hasImages = business.images.length > 0;
-  const currentImage = hasImages
-    ? business.images[activeImageIndex] ?? business.images[0]
-    : null;
-
-  const handlePrev = () => {
-    setActiveImageIndex(
-      (i) => (i - 1 + business.images.length) % business.images.length
-    );
-  };
-
-  const handleNext = () => {
-    setActiveImageIndex((i) => (i + 1) % business.images.length);
-  };
 
   return (
     <div
@@ -123,113 +91,37 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
           </div>
         </div>
 
-        {/* Photo Gallery */}
-        {currentImage ? (
-          <div className="bg-[#EFECE6] border-b border-[#E7E5E0]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
-              <img
-                src={currentImage}
-                alt={`Foto ${activeImageIndex + 1} de ${business.name}`}
-                className="w-full h-full object-cover"
-              />
+        {/* Minimalist Brand Logo Showcase Header */}
+        <div className="bg-gradient-to-b from-[#F7F6F2] to-[#EFECE5] border-b border-[#E7E5E0] px-6 py-8 flex flex-col items-center text-center">
+          <BusinessLogo
+            src={business.logo}
+            name={business.name}
+            fit={business.logoFit}
+            size="xl"
+          />
 
-              {business.images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label="Foto anterior"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#18181B] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" strokeWidth={2} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label="Foto siguiente"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#18181B] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" strokeWidth={2} />
-                  </button>
-                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#18181B]/75 backdrop-blur-sm text-white text-[11px] font-medium">
-                    {activeImageIndex + 1} / {business.images.length}
-                  </span>
-                </>
-              )}
+          <h2
+            id="business-modal-title"
+            className="font-editorial text-2xl sm:text-3xl text-[#18181B] mt-4 leading-tight"
+          >
+            {business.name}
+          </h2>
+
+          <p className="text-xs text-[#78716C] mt-1">{business.zone}</p>
+
+          {business.highlight && (
+            <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#8C5A3C] bg-white/90 border border-[#E7E5E0] px-3 py-1 rounded-full">
+              <Sparkles className="w-3.5 h-3.5" strokeWidth={1.6} />
+              <span>{business.highlight}</span>
             </div>
-
-            {business.images.length > 1 && (
-              <div className="px-6 py-3 bg-[#FAFAF8] flex items-center gap-2 overflow-x-auto">
-                {business.images.map((imgSrc, idx) => (
-                  <button
-                    key={imgSrc}
-                    type="button"
-                    onClick={() => setActiveImageIndex(idx)}
-                    aria-label={`Ver foto ${idx + 1}`}
-                    className={`relative w-16 h-11 rounded-md overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                      idx === activeImageIndex
-                        ? 'border-[#18181B] opacity-100'
-                        : 'border-transparent opacity-60 hover:opacity-90'
-                    }`}
-                  >
-                    <img
-                      src={imgSrc}
-                      alt=""
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="px-6 py-5 bg-[#F5F4F0] border-b border-[#E7E5E0] flex items-center justify-between gap-4">
-            <p className="text-xs text-[#57534E]">
-              Podés consultar las fotos actualizadas del local directamente en Google Maps.
-            </p>
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 text-xs font-medium text-[#18181B] underline underline-offset-4"
-            >
-              Ver fotos
-            </a>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Body */}
         <div className="p-6 space-y-6">
-          <div>
-            <div className="flex items-center gap-4">
-              <BusinessLogo
-                src={business.logo}
-                name={business.name}
-                fit={business.logoFit}
-                size="lg"
-              />
-              <div className="min-w-0">
-                <h2
-                  id="business-modal-title"
-                  className="font-editorial text-2xl sm:text-3xl text-[#18181B] leading-tight"
-                >
-                  {business.name}
-                </h2>
-                <p className="text-xs text-[#78716C] mt-1">{business.zone}</p>
-              </div>
-            </div>
-
-            {business.highlight && (
-              <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#8C5A3C] bg-[#F5EFEA] px-3 py-1 rounded-full">
-                <Sparkles className="w-3.5 h-3.5" strokeWidth={1.6} />
-                <span>{business.highlight}</span>
-              </div>
-            )}
-
-            <p className="mt-4 text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
-              {business.description}
-            </p>
-          </div>
+          <p className="text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
+            {business.description}
+          </p>
 
           {/* Qué ofrece */}
           <div>
