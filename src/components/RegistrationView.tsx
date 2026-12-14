@@ -85,9 +85,9 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
             </p>
           </div>
           <div>
-            <p className="font-editorial text-2xl sm:text-3xl text-[#FAFAF8]">4</p>
+            <p className="font-editorial text-2xl sm:text-3xl text-[#FAFAF8]">5</p>
             <p className="text-xs uppercase tracking-[0.14em] text-[#A8A29E] mt-1">
-              Momentos del día
+              Categorías gastronómicas
             </p>
           </div>
         </div>

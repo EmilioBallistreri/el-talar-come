@@ -1,4 +1,9 @@
-export type MealCategory = 'desayunos' | 'almuerzos' | 'meriendas' | 'cenas';
+export type MealCategory =
+  | 'desayunos'
+  | 'almuerzos'
+  | 'meriendas'
+  | 'cenas'
+  | 'postres';
 
 export type ServiceMode = 'salon' | 'retiro' | 'delivery';
 
@@ -33,5 +38,6 @@ export interface Business {
   specialties: string[];
   services: ServiceMode[];
   mapsQuery: string;
+  images: string[];
   highlight?: string;
 }

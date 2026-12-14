@@ -5,6 +5,7 @@ import {
   Utensils,
   Croissant,
   Moon,
+  IceCreamCone,
   Search,
   MapPin,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ const CATEGORY_ICONS: Record<MealCategory, React.ReactNode> = {
   almuerzos: <Utensils className="w-5 h-5" strokeWidth={1.5} />,
   meriendas: <Croissant className="w-5 h-5" strokeWidth={1.5} />,
   cenas: <Moon className="w-5 h-5" strokeWidth={1.5} />,
+  postres: <IceCreamCone className="w-5 h-5" strokeWidth={1.5} />,
 };
 
 export const CategoryHome: React.FC<CategoryHomeProps> = ({
@@ -49,8 +51,8 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
           ¿Qué te gustaría comer hoy en El Talar?
         </h1>
         <p className="mt-3.5 text-sm sm:text-base text-[#57534E] leading-relaxed">
-          Elegí un momento del día para ver los comercios gastronómicos disponibles
-          sobre Av. Martín Tissera y alrededores.
+          Elegí una categoría para explorar los comercios gastronómicos y heladerías
+          de El Talar de Mendiolaza con fotos reales, horarios y ubicación.
         </p>
 
         {/* Quick Search Trigger */}
@@ -63,7 +65,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
         </button>
       </section>
 
-      {/* Main 4 Categories Grid */}
+      {/* Main 5 Categories Grid */}
       <section className="mt-10 sm:mt-12" aria-label="Categorías de comidas">
         <div className="flex items-baseline justify-between mb-5">
           <h2 className="text-xs uppercase tracking-[0.18em] text-[#78716C] font-medium">
@@ -78,12 +80,15 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
           {CATEGORIES.map((category) => {
             const count = countByCategory(category.id);
             const isSuggested = suggestion.category === category.id;
+            const isPostres = category.id === 'postres';
 
             return (
               <button
                 key={category.id}
                 onClick={() => onSelectCategory(category.id)}
-                className="group relative text-left bg-white border border-[#E7E5E0] hover:border-[#18181B] rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(24,24,27,0.05)] cursor-pointer flex flex-col justify-between min-h-[196px]"
+                className={`group relative text-left bg-white border border-[#E7E5E0] hover:border-[#18181B] rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(24,24,27,0.05)] cursor-pointer flex flex-col justify-between ${
+                  isPostres ? 'sm:col-span-2 min-h-[168px]' : 'min-h-[196px]'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -97,6 +102,11 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
                           Sugerido ahora
                         </span>
                       )}
+                      {isPostres && (
+                        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F5F4F0] text-[#57534E]">
+                          Heladerías & Pastelería
+                        </span>
+                      )}
                       <ArrowUpRight
                         className="w-4 h-4 text-[#A8A29E] group-hover:text-[#18181B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         strokeWidth={1.75}
@@ -107,7 +117,11 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
                   <h3 className="font-editorial text-2xl sm:text-[28px] text-[#18181B] mt-5 leading-tight">
                     {category.title}
                   </h3>
-                  <p className="text-sm text-[#57534E] mt-1.5 leading-relaxed">
+                  <p
+                    className={`text-sm text-[#57534E] mt-1.5 leading-relaxed ${
+                      isPostres ? 'max-w-2xl' : ''
+                    }`}
+                  >
                     {category.description}
                   </p>
                 </div>
@@ -135,8 +149,8 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
               Corredor Gastronómico Av. Martín Tissera
             </h3>
             <p className="text-xs sm:text-sm text-[#57534E] mt-1 leading-relaxed max-w-xl">
-              Todos los locales incluidos pertenecen a El Talar de Mendiolaza y cuentan con
-              acceso directo a su ubicación en Google Maps, horarios y medios de contacto.
+              Todos los locales incluidos pertenecen a El Talar de Mendiolaza y su acceso
+              inmediato, con galería de imágenes, horarios y enlace directo a Google Maps.
             </p>
           </div>
         </div>

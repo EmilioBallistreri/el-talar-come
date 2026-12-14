@@ -33,6 +33,14 @@ export const CATEGORIES: CategoryInfo[] = [
     description:
       'Carnes a las brasas, pizzas estilo napoletano, lomitos completos, fajitas, cervecería y envíos a todo El Talar.',
   },
+  {
+    id: 'postres',
+    title: 'Postres',
+    subtitle: 'Heladerías artesanales, tortas y chocolatería',
+    timeHint: 'Todo el día · Hasta medianoche',
+    description:
+      'Todas las heladerías de El Talar de Mendiolaza y alrededores, gelato artesanal, tortas de autor, postres helados y chocolatería familiar.',
+  },
 ];
 
 export const CATEGORY_LABELS: Record<MealCategory, string> = {
@@ -40,6 +48,7 @@ export const CATEGORY_LABELS: Record<MealCategory, string> = {
   almuerzos: 'Almuerzos',
   meriendas: 'Meriendas',
   cenas: 'Cenas',
+  postres: 'Postres',
 };
 
 export const SERVICE_LABELS: Record<ServiceMode, string> = {
@@ -57,21 +66,27 @@ export const BUSINESSES: Business[] = [
     id: 'del-pilar',
     name: 'Del Pilar — Pan & Cosas Ricas',
     rubro: 'Panadería & Cafetería',
-    categories: ['desayunos', 'meriendas', 'almuerzos'],
+    categories: ['desayunos', 'meriendas', 'almuerzos', 'postres'],
     address: 'Av. Martín Tissera 1335',
     zone: 'El Talar, Mendiolaza',
     hours: 'Todos los días de 07:00 a 20:00 hs',
     description:
-      'Un clásico referente de El Talar para desayunar, merendar o resolver un almuerzo liviano. Cuenta con amplio salón interior y mesas al aire libre en entorno serrano, café de calidad y opciones sin TACC.',
+      'Un clásico referente de El Talar para desayunar, merendar o resolver un almuerzo liviano. Cuenta con amplio salón interior y mesas al aire libre en entorno serrano, café de calidad, pastelería y opciones sin TACC.',
     specialties: [
       'Café y medialunas',
       'Panificados artesanales',
-      'Pastelería',
+      'Pastelería y tortas',
       'Sándwiches de miga',
       'Opciones sin TACC',
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'Del Pilar Pan y Cosas Ricas Av. Martín Tissera 1335 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/del-pilar-official.jpg',
+      '/images/businesses/del-pilar-2.jpg',
+      '/images/businesses/del-pilar-1.jpg',
+      '/images/businesses/del-pilar-3.jpg',
+    ],
     highlight: 'Salón interior y patio al aire libre',
   },
   {
@@ -94,20 +109,25 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'VeLe Atelier de Panes Av. Martín Tissera 2422 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/vele-atelier-1.jpg',
+      '/images/businesses/vele-atelier-2.jpg',
+      '/images/businesses/vele-atelier-3.jpg',
+    ],
     highlight: 'Obrador artesanal y café de especialidad',
   },
   {
     id: 'wollen-talar',
     name: 'Wöllen Swiss Ice Cream',
     rubro: 'Heladería & Cafetería',
-    categories: ['desayunos', 'meriendas', 'cenas'],
+    categories: ['desayunos', 'meriendas', 'postres', 'cenas'],
     address: 'Av. Martín Tissera 3611',
     zone: 'El Talar, Mendiolaza',
     hours: 'Lun a Mié 08:00–23:00 · Jue y Dom 08:00–23:30 · Vie y Sáb 08:00–00:30 hs',
     phone: '+54 3543 60-7890',
     whatsapp: '5493543607890',
     description:
-      'Heladería y cafetería de horario extendido sobre Av. Tissera. Ideal tanto para desayunos y meriendas completas como para disfrutar un helado artesanal estilo suizo después de cenar.',
+      'Heladería artesanal estilo suizo y cafetería de horario extendido sobre Av. Tissera. Ideal tanto para desayunos y meriendas completas como para disfrutar helados artesanales, waffles y chocolatería después de cenar.',
     specialties: [
       'Helados estilo suizo',
       'Cafetería y desayunos',
@@ -117,27 +137,173 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Wollen Av. Martín Tissera 3611 Mendiolaza Córdoba',
-    highlight: 'Abierto de mañana hasta la medianoche',
+    images: [
+      '/images/businesses/wollen-talar-1.jpg',
+      '/images/businesses/wollen-talar-2.jpg',
+    ],
+    highlight: 'Heladería artesanal abierta hasta medianoche',
   },
   {
     id: 'parentesis-cafe',
     name: '(Paréntesis) Café y Helados',
     rubro: 'Cafetería & Heladería',
-    categories: ['desayunos', 'meriendas'],
+    categories: ['desayunos', 'meriendas', 'postres'],
     address: 'Av. Martín Tissera 4168',
     zone: 'El Talar, Mendiolaza',
     hours: 'Franja diurna y tarde (consultar agenda semanal)',
     description:
-      'Espacio acogedor dedicado al café premium de especialidad, repostería cuidada, helados artesanales y alternativas sin TACC, con encuentros culturales y literarios.',
+      'Espacio acogedor dedicado al café premium de especialidad, elaboración propia de helados artesanales, repostería cuidada y alternativas sin TACC, con encuentros culturales y literarios.',
     specialties: [
+      'Helados artesanales',
       'Café de especialidad',
       'Repostería casera',
-      'Helados artesanales',
       'Opciones sin TACC',
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'Parentesis Cafe Av. Martín Tissera 4168 Mendiolaza Córdoba',
-    highlight: 'Café de especialidad y espacio cultural',
+    images: ['/images/businesses/parentesis-cafe-1.jpg'],
+    highlight: 'Café de especialidad y helados artesanales',
+  },
+  {
+    id: 'grido-talar',
+    name: 'Grido Helados — El Talar',
+    rubro: 'Heladería & Congelados',
+    categories: ['postres', 'meriendas', 'cenas'],
+    address: 'Av. Martín Tissera 3155, Local 2',
+    zone: 'El Talar, Mendiolaza',
+    hours: 'Todos los días de 12:00 a 00:00 hs',
+    description:
+      'Sucursal de El Talar con toda la línea de helados por kilo, cucuruchos, tortas heladas, postres, bombones y congelados Frizzio para la sobremesa o la tarde.',
+    specialties: [
+      'Helados por kilo',
+      'Tortas heladas',
+      'Palitos y bombones',
+      'Postres congelados',
+    ],
+    services: ['salon', 'retiro', 'delivery'],
+    mapsQuery: 'Grido Helados Av. Martín Tissera 3155 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/grido-talar-1.jpg',
+      '/images/businesses/grido-talar-2.jpg',
+    ],
+    highlight: 'Helados, tortas heladas y delivery',
+  },
+  {
+    id: 'glups-talar',
+    name: "Helados Glup's — El Talar",
+    rubro: 'Heladería',
+    categories: ['postres', 'meriendas', 'cenas'],
+    address: 'Av. Martín Tissera 3739 / Lavanda 190',
+    zone: 'El Talar, Mendiolaza',
+    hours: 'Todos los días de 12:00 a 00:00 hs',
+    phone: '+54 351 499-4472',
+    description:
+      'Tradicional cadena cordobesa de helados con presencia en El Talar y envío a barrios cerrados de Mendiolaza. Amplia variedad de cremas, chocolates especiales, frutales y postres familiares.',
+    specialties: [
+      'Helados cremosos por kilo',
+      'Chocolate Roger y Chocotorta',
+      'Sabores frutales',
+      'Delivery en El Talar',
+    ],
+    services: ['retiro', 'delivery'],
+    mapsQuery: 'Helados Glups Mendiolaza El Talar Córdoba',
+    images: [
+      '/images/businesses/glups-talar-1.png',
+      '/images/businesses/glups-talar-2.png',
+    ],
+    highlight: 'Helados cordobeses con envío a todo El Talar',
+  },
+  {
+    id: 'padronali',
+    name: 'Padronali — Gelato Artigianale',
+    rubro: 'Heladería Artesanal',
+    categories: ['postres', 'meriendas', 'cenas'],
+    address: 'Av. Malvinas Argentinas 1675 (Paseo Paso a Nivel)',
+    zone: 'Acceso El Talar · Mendiolaza',
+    hours: 'Martes a Domingos de 12:00 a 00:00 hs',
+    description:
+      'Reconocida heladería artesanal de estilo italiano instalada en el paseo gastronómico Paso a Nivel, a minutos de Av. Tissera. Gelato elaborado con materias primas seleccionadas y patio al aire libre.',
+    specialties: [
+      'Gelato artesanal italiano',
+      'Pistacho y chocolates puros',
+      'Sorbetes frutales',
+      'Patio al aire libre',
+    ],
+    services: ['salon', 'retiro'],
+    mapsQuery: 'Padronali Gelato Artigianale Av. Malvinas Argentinas 1675 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/padronali-1.jpg',
+      '/images/businesses/padronali-2.jpg',
+    ],
+    highlight: 'Gelato artesanal en Paseo Paso a Nivel',
+  },
+  {
+    id: 'bellacrem',
+    name: 'Bellacrem Heladería',
+    rubro: 'Heladería Artesanal',
+    categories: ['postres', 'meriendas', 'cenas'],
+    address: 'Av. Martín Tissera 4168',
+    zone: 'El Talar, Mendiolaza',
+    hours: 'Todos los días por la tarde y noche',
+    description:
+      'Heladería de barrio sobre Av. Tissera con carta de cremas, chocolates y sabores frutales, ideal para una pausa dulce de tarde o postre de fin de semana.',
+    specialties: [
+      'Helados artesanales',
+      'Cremas y frutales',
+      'Promos por kilo',
+      'Postres fríos',
+    ],
+    services: ['salon', 'retiro'],
+    mapsQuery: 'Bellacrem Av. Martín Tissera 4168 Mendiolaza Córdoba',
+    images: [],
+  },
+  {
+    id: 'andrea-franceschini',
+    name: 'Andrea Franceschini / Lo Postigli',
+    rubro: 'Pastelería & Postres',
+    categories: ['postres', 'meriendas', 'desayunos'],
+    address: 'Av. Martín Tissera 4453',
+    zone: 'El Talar, Mendiolaza',
+    hours: 'Lun a Jue 17:00–21:00 · Vie y Sáb 10:00–14:00 y 17:00–21:00 · Dom 10:00–14:00 hs',
+    phone: '+54 351 521-1940',
+    whatsapp: '5493515211940',
+    description:
+      'Punto de alta pastelería con la línea de tortas clásicas y especiales Andrea Franceschini (brownie, marquise, rogel, frutos rojos), porciones individuales, postres helados y mesas dulces.',
+    specialties: [
+      'Tortas de autor',
+      'Porciones individuales',
+      'Postres helados',
+      'Mesas dulces',
+    ],
+    services: ['retiro', 'delivery'],
+    mapsQuery: 'Andrea Franceschini Av. Martín Tissera 4453 Mendiolaza Córdoba',
+    images: ['/images/businesses/andrea-franceschini-1.png'],
+    highlight: 'Tortas clásicas y de autor listas para llevar',
+  },
+  {
+    id: 'lo-de-anette',
+    name: 'Lo de Anette Delicatessen',
+    rubro: 'Pastelería & Delicatessen',
+    categories: ['desayunos', 'meriendas', 'postres'],
+    address: 'Av. Martín Tissera 4195, Local 2',
+    zone: 'El Talar, Mendiolaza',
+    hours: 'Mar a Vie 09:30–13:00 y 17:00–21:30 · Sáb 10:00–13:30 y 17:00–21:30 · Dom 10:00–13:30 hs',
+    phone: '+54 351 295-0600',
+    whatsapp: '5493512950600',
+    description:
+      'Propuesta gourmet de pastelería casera de tradición familiar, chocolatería artesanal, budines, tortas a pedido y productos regionales seleccionados ideales para regalar o merendar.',
+    specialties: [
+      'Pastelería familiar',
+      'Chocolatería artesanal',
+      'Tortas y budines',
+      'Café al paso',
+    ],
+    services: ['retiro'],
+    mapsQuery: 'Lo de Anette Delicatessen Av. Martín Tissera 4195 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/lo-de-anette-1.jpg',
+      '/images/businesses/lo-de-anette-2.jpg',
+    ],
   },
   {
     id: 'panaderia-martus',
@@ -157,48 +323,10 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'Panaderia Martus Av. Martín Tissera 4039 Mendiolaza Córdoba',
-  },
-  {
-    id: 'lo-de-anette',
-    name: 'Lo de Anette Delicatessen',
-    rubro: 'Pastelería & Delicatessen',
-    categories: ['desayunos', 'meriendas'],
-    address: 'Av. Martín Tissera 4195, Local 2',
-    zone: 'El Talar, Mendiolaza',
-    hours: 'Mar a Vie 09:30–13:00 y 17:00–21:30 · Sáb 10:00–13:30 y 17:00–21:30 · Dom 10:00–13:30 hs',
-    phone: '+54 351 295-0600',
-    whatsapp: '5493512950600',
-    description:
-      'Propuesta gourmet de pastelería casera de tradición familiar, chocolatería artesanal, budines y productos regionales seleccionados ideales para regalar o merendar.',
-    specialties: [
-      'Pastelería familiar',
-      'Chocolatería artesanal',
-      'Tortas y budines',
-      'Productos regionales',
+    images: [
+      '/images/businesses/panaderia-martus-1.jpg',
+      '/images/businesses/panaderia-martus-2.jpg',
     ],
-    services: ['retiro'],
-    mapsQuery: 'Lo de Anette Delicatessen Av. Martín Tissera 4195 Mendiolaza Córdoba',
-  },
-  {
-    id: 'andrea-franceschini',
-    name: 'Andrea Franceschini / Lo Postigli',
-    rubro: 'Pastelería & Postres',
-    categories: ['meriendas', 'desayunos'],
-    address: 'Av. Martín Tissera 4453',
-    zone: 'El Talar, Mendiolaza',
-    hours: 'Lun a Jue 17:00–21:00 · Vie y Sáb 10:00–14:00 y 17:00–21:00 · Dom 10:00–14:00 hs',
-    phone: '+54 351 521-1940',
-    whatsapp: '5493515211940',
-    description:
-      'Punto de pastelería de autor con la línea de tortas clásicas y especiales Andrea Franceschini, porciones individuales, postres helados y mesas dulces listas para llevar.',
-    specialties: [
-      'Tortas de autor',
-      'Porciones individuales',
-      'Postres helados',
-      'Mesas dulces',
-    ],
-    services: ['retiro', 'delivery'],
-    mapsQuery: 'Andrea Franceschini Av. Martín Tissera 4453 Mendiolaza Córdoba',
   },
   {
     id: 'almacen-natural',
@@ -209,7 +337,7 @@ export const BUSINESSES: Business[] = [
     zone: 'El Talar, Mendiolaza',
     hours: 'Lunes a Sábados (turno mañana y tarde)',
     description:
-      'Tienda enfocada en alimentación consciente y saludable: granolas artesanales, frutos secos, budines integrales, infusiones y alternativas sin TACC para armar desayunos y meriendas nutritivas.',
+      'Tienda enfocada en alimentación consciente y saludable: granolas artesanales, frutos secos, budines integrales, barritas, infusiones y alternativas sin TACC para desayunos y meriendas nutritivas.',
     specialties: [
       'Granolas y frutos secos',
       'Budines integrales',
@@ -218,6 +346,10 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'El Almacen Natural Av. Martín Tissera 3910 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/almacen-natural-1.jpg',
+      '/images/businesses/almacen-natural-2.jpg',
+    ],
   },
   {
     id: 'estancia-el-terron',
@@ -239,6 +371,7 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon'],
     mapsQuery: 'Estancia El Terron Av. Martín Tissera 150 Mendiolaza Córdoba',
+    images: ['/images/businesses/estancia-el-terron-2.jpg'],
     highlight: 'Alta gastronomía del chef Roal Zuzulich',
   },
   {
@@ -262,6 +395,11 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon'],
     mapsQuery: 'Pedernal Estancia de Fuegos Av. Martín Tissera 50 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/pedernal-fuegos-3.jpg',
+      '/images/businesses/pedernal-fuegos-2.jpg',
+      '/images/businesses/pedernal-fuegos-1.jpg',
+    ],
     highlight: 'Cortes premium a las brasas y parque familiar',
   },
   {
@@ -284,6 +422,11 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'La Linda Cocina Criolla Av. Martín Tissera 628 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/la-linda-official.avif',
+      '/images/businesses/la-linda-3.jpg',
+      '/images/businesses/la-linda-2.jpg',
+    ],
     highlight: 'Horno de barro a la vista y cocina regional',
   },
   {
@@ -297,15 +440,20 @@ export const BUSINESSES: Business[] = [
     phone: '+54 3543 64-4801',
     whatsapp: '5493543623587',
     description:
-      'Rincón gastronómico de inspiración italiana dedicado a pastas frescas artesanales, lasagnas, canelones, tartas, salsas caseras y productos de almacén gourmet listos para disfrutar en casa.',
+      'Rincón gastronómico de inspiración italiana dedicado a pastas frescas artesanales, ravioles, focaccias, lasagnas, canelones, vinos y productos de almacén gourmet listos para disfrutar en casa.',
     specialties: [
       'Pastas frescas artesanales',
       'Lasagnas y canelones',
-      'Tartas italianas',
+      'Focaccias y panzottis',
       'Salsas y delicatessen',
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'La Bottega Toscana Av. Martín Tissera 762 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/bottega-toscana-2.jpg',
+      '/images/businesses/bottega-toscana-3.jpg',
+      '/images/businesses/bottega-toscana-1.jpg',
+    ],
   },
   {
     id: 'caseritas-del-norte',
@@ -327,6 +475,10 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Caseritas del Norte Av. Martín Tissera 663 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/caseritas-del-norte-1.jpg',
+      '/images/businesses/caseritas-del-norte-2.jpg',
+    ],
   },
   {
     id: 'bruzz-talar',
@@ -348,6 +500,10 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Bruzz Av. Martín Tissera 3155 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/bruzz-talar-3.jpg',
+      '/images/businesses/bruzz-talar-2.jpg',
+    ],
     highlight: 'Pizzas napoletanas y patio al aire libre',
   },
   {
@@ -370,6 +526,10 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Guanajuato Av. Martín Tissera 1987 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/guanajuato-1.jpg',
+      '/images/businesses/guanajuato-2.jpg',
+    ],
   },
   {
     id: 'pizza-r-talar',
@@ -391,6 +551,11 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Pizza R El Talar Av. Martín Tissera 4039 Mendiolaza Córdoba',
+    images: [
+      '/images/businesses/pizza-r-talar-2.jpg',
+      '/images/businesses/pizza-r-talar-3.jpg',
+      '/images/businesses/pizza-r-talar-1.jpg',
+    ],
   },
   {
     id: 'el-chalchalero',
@@ -412,6 +577,7 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'El Chalchalero Av. Martín Tissera 3253 Mendiolaza Córdoba',
+    images: [],
   },
   {
     id: 'pizza-pronta',
@@ -424,7 +590,7 @@ export const BUSINESSES: Business[] = [
     phone: '+54 351 534-8286',
     whatsapp: '5493515348286',
     description:
-      'Pizzería de barrio con foco en servicio rápido de retiro y envíos a domicilio en todo El Talar de Mendiolaza. Pizzas clásicas, especiales y empanadas.',
+      'Pizzería de barrio con foco en servicio rápido de retiro y envíos a domicilio en todo El Talar de Mendiolaza. Pizzas clásicas, especiales, hamburguesas y empanadas.',
     specialties: [
       'Pizzas clásicas y especiales',
       'Calzones',
@@ -433,6 +599,7 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Pizza Pronta Av. Martín Tissera 3405 Mendiolaza Córdoba',
+    images: ['/images/businesses/pizza-pronta-1.jpg'],
   },
   {
     id: 'la-nonna',
@@ -453,6 +620,7 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'La Nonna Av. Martín Tissera y Los Fresnos Mendiolaza Córdoba',
+    images: [],
   },
   {
     id: 'pimpampollo',
@@ -472,43 +640,6 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'Pimpampollo Av. Martín Tissera 2588 Mendiolaza Córdoba',
-  },
-  {
-    id: 'grido-talar',
-    name: 'Grido Helados — El Talar',
-    rubro: 'Heladería & Congelados',
-    categories: ['meriendas', 'cenas'],
-    address: 'Av. Martín Tissera 3155, Local 2',
-    zone: 'El Talar, Mendiolaza',
-    hours: 'Todos los días de 12:00 a 00:00 hs',
-    description:
-      'Sucursal de El Talar con toda la línea de helados por kilo, cucuruchos, postres helados, bombones y congelados Frizzio para la sobremesa o la tarde.',
-    specialties: [
-      'Helados por kilo',
-      'Postres helados',
-      'Palitos y bombones',
-      'Pizzas congeladas Frizzio',
-    ],
-    services: ['salon', 'retiro', 'delivery'],
-    mapsQuery: 'Grido Helados Av. Martín Tissera 3155 Mendiolaza Córdoba',
-  },
-  {
-    id: 'bellacrem',
-    name: 'Bellacrem Heladería',
-    rubro: 'Heladería Artesanal',
-    categories: ['meriendas', 'cenas'],
-    address: 'Av. Martín Tissera 4168',
-    zone: 'El Talar, Mendiolaza',
-    hours: 'Todos los días por la tarde y noche',
-    description:
-      'Heladería artesanal sobre Av. Tissera con amplia carta de cremas, chocolates y sabores frutales, ideal para una pausa dulce de tarde o postre de fin de semana.',
-    specialties: [
-      'Helados artesanales',
-      'Cremas y frutales',
-      'Promos por kilo',
-      'Postres fríos',
-    ],
-    services: ['salon', 'retiro'],
-    mapsQuery: 'Bellacrem Av. Martín Tissera 4168 Mendiolaza Córdoba',
+    images: ['/images/businesses/pimpampollo-2.png'],
   },
 ];
