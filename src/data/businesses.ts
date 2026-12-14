@@ -81,6 +81,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'Del Pilar Pan y Cosas Ricas Av. Martín Tissera 1335 Mendiolaza Córdoba',
+    logo: '/images/logos/del-pilar.png',
+    logoFit: 'contain',
     images: [
       '/images/businesses/del-pilar-official.jpg',
       '/images/businesses/del-pilar-2.jpg',
@@ -109,6 +111,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'VeLe Atelier de Panes Av. Martín Tissera 2422 Mendiolaza Córdoba',
+    logo: '/images/logos/vele-atelier.svg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/vele-atelier-1.jpg',
       '/images/businesses/vele-atelier-2.jpg',
@@ -137,6 +141,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Wollen Av. Martín Tissera 3611 Mendiolaza Córdoba',
+    logo: '/images/logos/wollen-talar.png',
+    logoFit: 'contain',
     images: [
       '/images/businesses/wollen-talar-1.jpg',
       '/images/businesses/wollen-talar-2.jpg',
@@ -161,6 +167,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'Parentesis Cafe Av. Martín Tissera 4168 Mendiolaza Córdoba',
+    logo: '/images/logos/parentesis-cafe.png',
+    logoFit: 'contain',
     images: ['/images/businesses/parentesis-cafe-1.jpg'],
     highlight: 'Café de especialidad y helados artesanales',
   },
@@ -182,6 +190,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Grido Helados Av. Martín Tissera 3155 Mendiolaza Córdoba',
+    logo: '/images/logos/grido-talar.png',
+    logoFit: 'contain',
     images: [
       '/images/businesses/grido-talar-1.jpg',
       '/images/businesses/grido-talar-2.jpg',
@@ -207,6 +217,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Helados Glups Mendiolaza El Talar Córdoba',
+    logo: '/images/logos/glups-talar-sq.jpg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/glups-talar-1.png',
       '/images/businesses/glups-talar-2.png',
@@ -231,6 +243,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'Padronali Gelato Artigianale Av. Malvinas Argentinas 1675 Mendiolaza Córdoba',
+    logo: '/images/logos/padronali.svg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/padronali-1.jpg',
       '/images/businesses/padronali-2.jpg',
@@ -255,6 +269,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro'],
     mapsQuery: 'Bellacrem Av. Martín Tissera 4168 Mendiolaza Córdoba',
+    logo: '/images/logos/bellacrem.svg',
+    logoFit: 'cover',
     images: [],
   },
   {
@@ -277,6 +293,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Andrea Franceschini Av. Martín Tissera 4453 Mendiolaza Córdoba',
+    logo: '/images/logos/andrea-franceschini.svg',
+    logoFit: 'cover',
     images: ['/images/businesses/andrea-franceschini-1.png'],
     highlight: 'Tortas clásicas y de autor listas para llevar',
   },
@@ -300,6 +318,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'Lo de Anette Delicatessen Av. Martín Tissera 4195 Mendiolaza Córdoba',
+    logo: '/images/logos/lo-de-anette.png',
+    logoFit: 'cover',
     images: [
       '/images/businesses/lo-de-anette-1.jpg',
       '/images/businesses/lo-de-anette-2.jpg',
@@ -323,6 +343,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'Panaderia Martus Av. Martín Tissera 4039 Mendiolaza Córdoba',
+    logo: '/images/logos/panaderia-martus.svg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/panaderia-martus-1.jpg',
       '/images/businesses/panaderia-martus-2.jpg',
@@ -346,6 +368,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'El Almacen Natural Av. Martín Tissera 3910 Mendiolaza Córdoba',
+    logo: '/images/logos/almacen-natural.jpg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/almacen-natural-1.jpg',
       '/images/businesses/almacen-natural-2.jpg',
@@ -371,6 +395,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon'],
     mapsQuery: 'Estancia El Terron Av. Martín Tissera 150 Mendiolaza Córdoba',
+    logo: '/images/logos/estancia-el-terron.png',
+    logoFit: 'contain',
     images: ['/images/businesses/estancia-el-terron-2.jpg'],
     highlight: 'Alta gastronomía del chef Roal Zuzulich',
   },
@@ -395,6 +421,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon'],
     mapsQuery: 'Pedernal Estancia de Fuegos Av. Martín Tissera 50 Mendiolaza Córdoba',
+    logo: '/images/logos/pedernal-fuegos.svg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/pedernal-fuegos-3.jpg',
       '/images/businesses/pedernal-fuegos-2.jpg',
@@ -422,6 +450,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'La Linda Cocina Criolla Av. Martín Tissera 628 Mendiolaza Córdoba',
+    logo: '/images/logos/la-linda.svg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/la-linda-official.avif',
       '/images/businesses/la-linda-3.jpg',
@@ -449,6 +479,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'La Bottega Toscana Av. Martín Tissera 762 Mendiolaza Córdoba',
+    logo: '/images/logos/bottega-toscana.jpg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/bottega-toscana-2.jpg',
       '/images/businesses/bottega-toscana-3.jpg',
@@ -475,6 +507,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Caseritas del Norte Av. Martín Tissera 663 Mendiolaza Córdoba',
+    logo: '/images/logos/caseritas-del-norte.png',
+    logoFit: 'contain',
     images: [
       '/images/businesses/caseritas-del-norte-1.jpg',
       '/images/businesses/caseritas-del-norte-2.jpg',
@@ -500,6 +534,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Bruzz Av. Martín Tissera 3155 Mendiolaza Córdoba',
+    logo: '/images/logos/bruzz-talar.jpg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/bruzz-talar-3.jpg',
       '/images/businesses/bruzz-talar-2.jpg',
@@ -526,6 +562,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['salon', 'retiro', 'delivery'],
     mapsQuery: 'Guanajuato Av. Martín Tissera 1987 Mendiolaza Córdoba',
+    logo: '/images/logos/guanajuato.svg',
+    logoFit: 'cover',
     images: [
       '/images/businesses/guanajuato-1.jpg',
       '/images/businesses/guanajuato-2.jpg',
@@ -551,6 +589,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Pizza R El Talar Av. Martín Tissera 4039 Mendiolaza Córdoba',
+    logo: '/images/logos/pizza-r-talar.png',
+    logoFit: 'zoom',
     images: [
       '/images/businesses/pizza-r-talar-2.jpg',
       '/images/businesses/pizza-r-talar-3.jpg',
@@ -577,6 +617,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'El Chalchalero Av. Martín Tissera 3253 Mendiolaza Córdoba',
+    logo: '/images/logos/el-chalchalero.svg',
+    logoFit: 'cover',
     images: [],
   },
   {
@@ -599,6 +641,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'Pizza Pronta Av. Martín Tissera 3405 Mendiolaza Córdoba',
+    logo: '/images/logos/pizza-pronta.svg',
+    logoFit: 'cover',
     images: ['/images/businesses/pizza-pronta-1.jpg'],
   },
   {
@@ -620,6 +664,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro', 'delivery'],
     mapsQuery: 'La Nonna Av. Martín Tissera y Los Fresnos Mendiolaza Córdoba',
+    logo: '/images/logos/la-nonna.svg',
+    logoFit: 'cover',
     images: [],
   },
   {
@@ -640,6 +686,8 @@ export const BUSINESSES: Business[] = [
     ],
     services: ['retiro'],
     mapsQuery: 'Pimpampollo Av. Martín Tissera 2588 Mendiolaza Córdoba',
+    logo: '/images/logos/pimpampollo.png',
+    logoFit: 'cover',
     images: ['/images/businesses/pimpampollo-2.png'],
   },
 ];

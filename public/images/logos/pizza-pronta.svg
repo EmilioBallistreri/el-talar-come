@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#B91C1C"/>
+  <circle cx="80" cy="80" r="66" fill="none" stroke="#FEF2F2" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <text x="80" y="76" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">PIZZA</text>
+  <text x="80" y="101" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#FDE68A">PRONTA</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#FBF6EC"/>
+  <circle cx="80" cy="80" r="68" fill="none" stroke="#B86B3A" stroke-width="2.5"/>
+  <text x="80" y="85" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="33" font-weight="600" fill="#A0522D">Martus</text>
+  <text x="80" y="108" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="2.6" fill="#6F4E37">PANADERÍA</text>
+</svg>

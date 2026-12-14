@@ -14,6 +14,7 @@ import {
 import { CATEGORY_LABELS, SERVICE_LABELS } from '../data/businesses';
 import { Business } from '../types';
 import { buildGoogleMapsUrl, buildWhatsAppUrl } from '../utils/storage';
+import { BusinessLogo } from './BusinessLogo';
 
 interface BusinessDetailModalProps {
   business: Business | null;
@@ -200,12 +201,23 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
         {/* Body */}
         <div className="p-6 space-y-6">
           <div>
-            <h2
-              id="business-modal-title"
-              className="font-editorial text-2xl sm:text-3xl text-[#18181B] leading-tight"
-            >
-              {business.name}
-            </h2>
+            <div className="flex items-center gap-4">
+              <BusinessLogo
+                src={business.logo}
+                name={business.name}
+                fit={business.logoFit}
+                size="lg"
+              />
+              <div className="min-w-0">
+                <h2
+                  id="business-modal-title"
+                  className="font-editorial text-2xl sm:text-3xl text-[#18181B] leading-tight"
+                >
+                  {business.name}
+                </h2>
+                <p className="text-xs text-[#78716C] mt-1">{business.zone}</p>
+              </div>
+            </div>
 
             {business.highlight && (
               <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#8C5A3C] bg-[#F5EFEA] px-3 py-1 rounded-full">

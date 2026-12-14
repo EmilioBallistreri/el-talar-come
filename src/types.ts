@@ -38,6 +38,8 @@ export interface Business {
   specialties: string[];
   services: ServiceMode[];
   mapsQuery: string;
+  logo: string;
+  logoFit?: 'cover' | 'contain' | 'zoom';
   images: string[];
   highlight?: string;
 }
