@@ -20,6 +20,7 @@ import { BusinessListView } from './components/BusinessListView';
 import { BusinessDetailModal } from './components/BusinessDetailModal';
 import { ProfileView } from './components/ProfileView';
 import { SuggestBusinessModal } from './components/SuggestBusinessModal';
+import { AmbientBackground } from './components/AmbientBackground';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -253,15 +254,19 @@ export const App: React.FC = () => {
 
   if (!user) {
     return (
-      <RegistrationView
-        onRegister={handleRegister}
-        totalBusinesses={BUSINESSES.length}
-      />
+      <div className="relative min-h-screen">
+        <AmbientBackground />
+        <RegistrationView
+          onRegister={handleRegister}
+          totalBusinesses={BUSINESSES.length}
+        />
+      </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col">
+    <div className="relative min-h-screen text-[#18181B] flex flex-col">
+      <AmbientBackground />
       <Header
         user={user}
         currentView={currentView}
@@ -312,7 +317,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      <footer className="hidden md:block border-t border-[#E7E5E0] bg-[#FAFAF8]">
+      <footer className="hidden md:block border-t border-[#E2DDD3]/80 bg-[#F5F1E9]/65 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 flex items-center justify-between gap-4 text-xs text-[#78716C]">
           <span>El Talar Come · Guía gastronómica de El Talar de Mendiolaza</span>
           <div className="flex items-center gap-5">

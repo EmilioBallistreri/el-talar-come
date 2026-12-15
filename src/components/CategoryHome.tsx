@@ -61,7 +61,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
         {/* Quick Search Trigger (auto-focuses input on Explorar!) */}
         <button
           onClick={() => onOpenExplore(true)}
-          className="mt-6 w-full sm:max-w-md flex items-center gap-3 bg-white border border-[#E7E5E0] hover:border-[#A8A29E] rounded-lg px-4 py-3 text-sm text-[#78716C] transition-colors cursor-pointer text-left"
+          className="mt-6 w-full sm:max-w-md flex items-center gap-3 bg-white/85 backdrop-blur-md border border-[#E2DDD3] hover:border-[#A8A29E] rounded-lg px-4 py-3 text-sm text-[#78716C] shadow-[0_2px_12px_rgba(24,24,27,0.03)] transition-colors cursor-pointer text-left"
         >
           <Search className="w-4 h-4 text-[#78716C] shrink-0" strokeWidth={1.6} />
           <span>Buscar pizzas, empanadas, café, parrilla, helados...</span>
@@ -89,7 +89,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
               <button
                 key={category.id}
                 onClick={() => onSelectCategory(category.id)}
-                className={`group relative text-left bg-white border border-[#E7E5E0] hover:border-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2 rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(24,24,27,0.05)] cursor-pointer flex flex-col justify-between ${
+                className={`group relative text-left bg-white/82 backdrop-blur-md border border-[#E2DDD3] hover:border-[#18181B] hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2 rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_12px_34px_rgba(24,24,27,0.07)] cursor-pointer flex flex-col justify-between ${
                   isPostres ? 'sm:col-span-2 min-h-[168px]' : 'min-h-[196px]'
                 }`}
               >
@@ -142,7 +142,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
       </section>
 
       {/* Editorial Footer Banner */}
-      <section className="mt-10 sm:mt-12 rounded-xl border border-[#E7E5E0] bg-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <section className="mt-10 sm:mt-12 rounded-xl border border-[#E2DDD3] bg-white/82 backdrop-blur-md p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="flex items-start gap-3.5">
           <div className="w-9 h-9 rounded-lg bg-[#F5F4F0] text-[#18181B] flex items-center justify-center shrink-0 mt-0.5">
             <MapPin className="w-4 h-4" strokeWidth={1.6} />

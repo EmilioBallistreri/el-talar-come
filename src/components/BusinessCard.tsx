@@ -34,7 +34,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
       onClick={() => onSelect(business)}
       onKeyDown={handleKeyDown}
       aria-label={`Ver ficha de ${business.name}`}
-      className="group bg-white border border-[#E7E5E0] hover:border-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-[0_8px_28px_rgba(24,24,27,0.06)] cursor-pointer flex flex-col justify-between"
+      className="group bg-white/85 backdrop-blur-md border border-[#E2DDD3] hover:border-[#18181B] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-[0_12px_32px_rgba(24,24,27,0.08)] cursor-pointer flex flex-col justify-between"
     >
       {/* Top Minimalist Brand Logo Showcase (compact on mobile, generous on desktop) */}
       <div className="relative h-32 sm:h-44 w-full bg-gradient-to-b from-[#F7F6F2] to-[#EFECE5] border-b border-[#EAE7DF] flex items-center justify-center p-4 sm:p-6">

@@ -92,7 +92,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {/* Profile Form */}
       <form
         onSubmit={handleSave}
-        className="mt-8 bg-white border border-[#E7E5E0] rounded-xl p-6 space-y-5"
+        className="mt-8 bg-white/85 backdrop-blur-md border border-[#E2DDD3] rounded-xl p-6 space-y-5 shadow-[0_4px_20px_rgba(24,24,27,0.03)]"
       >
         <div>
           <label
@@ -170,7 +170,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </form>
 
       {/* Suggest Business Card */}
-      <div className="mt-6 bg-white border border-[#E7E5E0] rounded-xl p-6">
+      <div className="mt-6 bg-white/85 backdrop-blur-md border border-[#E2DDD3] rounded-xl p-6 shadow-[0_4px_20px_rgba(24,24,27,0.03)]">
         <div className="flex items-start gap-3.5">
           <div className="w-9 h-9 rounded-lg bg-[#F5F4F0] text-[#18181B] flex items-center justify-center shrink-0">
             <PlusCircle className="w-4 h-4" strokeWidth={1.6} />
@@ -195,7 +195,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </div>
 
       {/* Install PWA Info */}
-      <div className="mt-6 bg-white border border-[#E7E5E0] rounded-xl p-6">
+      <div className="mt-6 bg-white/85 backdrop-blur-md border border-[#E2DDD3] rounded-xl p-6 shadow-[0_4px_20px_rgba(24,24,27,0.03)]">
         <div className="flex items-start gap-3.5">
           <div className="w-9 h-9 rounded-lg bg-[#F5F4F0] text-[#18181B] flex items-center justify-center shrink-0">
             <Smartphone className="w-4 h-4" strokeWidth={1.6} />

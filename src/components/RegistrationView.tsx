@@ -64,10 +64,26 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col lg:flex-row">
-      {/* Editorial Brand Column (Desktop Left / Mobile Top) */}
-      <div className="lg:w-1/2 bg-[#18181B] text-[#FAFAF8] px-6 py-10 sm:px-12 lg:px-16 lg:py-16 flex flex-col justify-between">
-        <div>
+    <div className="min-h-screen text-[#18181B] flex flex-col lg:flex-row">
+      {/* Editorial Brand Column (Desktop Left / Mobile Top) with subtle dark ambient glow */}
+      <div className="relative overflow-hidden lg:w-1/2 bg-[#161619] text-[#FAFAF8] px-6 py-10 sm:px-12 lg:px-16 lg:py-16 flex flex-col justify-between">
+        <div
+          aria-hidden="true"
+          className="ambient-orb-1 pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-35"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(212, 163, 115, 0.55) 0%, rgba(22, 22, 25, 0) 72%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="ambient-orb-2 pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-25"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(140, 160, 138, 0.45) 0%, rgba(22, 22, 25, 0) 72%)',
+          }}
+        />
+        <div className="relative z-10">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D4A373] font-medium">
             <MapPin className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span>El Talar de Mendiolaza · Córdoba</span>
@@ -83,7 +99,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
           </p>
         </div>
 
-        <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 gap-6 max-w-md">
+        <div className="relative z-10 mt-10 pt-8 border-t border-white/10 grid grid-cols-2 gap-6 max-w-md">
           <div>
             <p className="font-editorial text-2xl sm:text-3xl text-[#FAFAF8]">
               {totalBusinesses}
@@ -103,7 +119,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
 
       {/* Registration Form Column */}
       <div className="lg:w-1/2 flex-1 flex items-center justify-center px-6 py-10 sm:px-12 lg:px-16">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md bg-white/80 backdrop-blur-md border border-[#E7E3DA] rounded-2xl p-6 sm:p-8 shadow-[0_12px_40px_rgba(24,24,27,0.06)]">
           <div className="mb-8">
             <p className="text-xs uppercase tracking-[0.18em] text-[#78716C] font-medium">
               Acceso por única vez

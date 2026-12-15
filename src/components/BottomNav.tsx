@@ -27,7 +27,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E7E5E0] pb-safe"
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/85 backdrop-blur-xl border-t border-[#E2DDD3]/80 pb-safe"
       aria-label="Navegación móvil"
     >
       <div className="grid grid-cols-4 h-14 max-w-md mx-auto">

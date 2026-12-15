@@ -13,7 +13,7 @@
   }
 
   body {
-    background-color: #FAFAF8;
+    background-color: #F3EFE7;
     color: #18181B;
   }
 }
@@ -40,6 +40,101 @@
   scrollbar-width: none;
 }
 
+/* ============================================================================
+   Ambient Minimalist Animated Background (GPU-composited, 60fps, mobile-safe)
+   ============================================================================ */
+
+@keyframes ambientDriftOne {
+  0% {
+    transform: translate3d(-4%, -6%, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(14%, 8%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(4%, 18%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(-4%, -6%, 0) scale(1);
+  }
+}
+
+@keyframes ambientDriftTwo {
+  0% {
+    transform: translate3d(6%, 4%, 0) scale(1.05);
+  }
+  33% {
+    transform: translate3d(-12%, 14%, 0) scale(0.95);
+  }
+  66% {
+    transform: translate3d(-6%, -10%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.05);
+  }
+}
+
+@keyframes ambientDriftThree {
+  0% {
+    transform: translate3d(0%, 8%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, -10%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(0%, 8%, 0) scale(1);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-20%, -15%, 0) rotate(-10deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(15%, 10%, 0) rotate(-6deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-20%, -15%, 0) rotate(-10deg);
+    opacity: 0.35;
+  }
+}
+
+.ambient-orb-1 {
+  animation: ambientDriftOne 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-orb-2 {
+  animation: ambientDriftTwo 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-orb-3 {
+  animation: ambientDriftThree 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-sweep {
+  animation: shimmerSweep 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-dot-grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb-1,
+  .ambient-orb-2,
+  .ambient-orb-3,
+  .ambient-sweep {
+    animation: none;
+  }
+}
+
 /* Minimalist scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -51,7 +146,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6D3CD;
+  background: #CFC9BE;
   border-radius: 9999px;
 }
 
