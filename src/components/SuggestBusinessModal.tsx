@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, Send, Store, X } from 'lucide-react';
+import { Check, Copy, Loader2, Send, Store, X } from 'lucide-react';
+import { submitBusinessSuggestion } from '../services/userService';
 import { UserProfile } from '../types';
 
 interface SuggestBusinessModalProps {
@@ -17,6 +18,8 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
   const [nombreComercio, setNombreComercio] = useState('');
   const [direccion, setDireccion] = useState('');
   const [detalle, setDetalle] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [syncedToCloud, setSyncedToCloud] = useState(false);
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -49,24 +52,22 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (nombreComercio.trim().length < 2) return;
+    if (nombreComercio.trim().length < 2 || submitting) return;
 
+    setSubmitting(true);
     try {
-      const key = 'el_talar_come_suggestions_v1';
-      const existing = JSON.parse(localStorage.getItem(key) || '[]');
-      existing.push({
+      const result = await submitBusinessSuggestion({
         tipo,
-        nombreComercio: nombreComercio.trim(),
-        direccion: direccion.trim(),
-        detalle: detalle.trim(),
-        createdAt: new Date().toISOString(),
+        nombreComercio,
+        direccion,
+        detalle,
+        user,
       });
-      localStorage.setItem(key, JSON.stringify(existing));
-    } catch {
-      // Ignore storage errors
+      setSyncedToCloud(result.syncedToCloud);
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
   };
 
   const handleCopy = async () => {
@@ -81,6 +82,7 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
 
   const handleResetAndClose = () => {
     setSubmitted(false);
+    setSyncedToCloud(false);
     setNombreComercio('');
     setDireccion('');
     setDetalle('');
@@ -165,6 +167,7 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
                     id="sug-nombre"
                     type="text"
                     required
+                    disabled={submitting}
                     value={nombreComercio}
                     onChange={(e) => setNombreComercio(e.target.value)}
                     placeholder="Ej. Cafetería Las Sierras"
@@ -182,6 +185,7 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
                   <input
                     id="sug-dir"
                     type="text"
+                    disabled={submitting}
                     value={direccion}
                     onChange={(e) => setDireccion(e.target.value)}
                     placeholder="Ej. Av. Martín Tissera al 2800"
@@ -199,6 +203,7 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
                   <textarea
                     id="sug-det"
                     rows={3}
+                    disabled={submitting}
                     value={detalle}
                     onChange={(e) => setDetalle(e.target.value)}
                     placeholder="Ej. Nuevo horario de martes a domingos de 18 a 00 hs, o especialidad del lugar..."
@@ -208,11 +213,20 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
 
                 <button
                   type="submit"
-                  disabled={nombreComercio.trim().length < 2}
+                  disabled={nombreComercio.trim().length < 2 || submitting}
                   className="w-full bg-[#18181B] hover:bg-[#27272A] disabled:opacity-40 text-white text-sm font-medium py-3 px-4 rounded-lg transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Send className="w-4 h-4" strokeWidth={1.75} />
-                  <span>Preparar sugerencia</span>
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.75} />
+                      <span>Enviando...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" strokeWidth={1.75} />
+                      <span>Enviar sugerencia</span>
+                    </>
+                  )}
                 </button>
               </form>
             </>
@@ -222,35 +236,40 @@ export const SuggestBusinessModal: React.FC<SuggestBusinessModalProps> = ({
                 <Check className="w-6 h-6" strokeWidth={2} />
               </div>
               <h3 className="font-editorial text-2xl text-[#18181B] mt-4">
-                Sugerencia registrada
+                {syncedToCloud ? 'Sugerencia enviada' : 'Sugerencia registrada'}
               </h3>
               <p className="text-sm text-[#57534E] mt-2 leading-relaxed">
-                ¡Gracias por ayudar a mantener actualizada la guía de El Talar! Podés
-                copiar el resumen si deseás reenviarlo al administrador.
+                {syncedToCloud
+                  ? '¡Gracias! Ya recibimos tu aporte para revisar y actualizar la guía de El Talar de Mendiolaza.'
+                  : '¡Gracias por ayudar a mantener actualizada la guía de El Talar! Podés copiar el resumen si deseás reenviarlo.'}
               </p>
 
-              <pre className="mt-4 text-left text-xs text-[#57534E] bg-white border border-[#E7E5E0] rounded-xl p-4 whitespace-pre-wrap font-sans leading-relaxed">
-                {formattedMessage}
-              </pre>
+              {!syncedToCloud && (
+                <pre className="mt-4 text-left text-xs text-[#57534E] bg-white border border-[#E7E5E0] rounded-xl p-4 whitespace-pre-wrap font-sans leading-relaxed">
+                  {formattedMessage}
+                </pre>
+              )}
 
               <div className="mt-5 flex flex-col sm:flex-row gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#18181B] text-[#18181B] hover:bg-[#F5F4F0] text-sm font-medium transition-colors cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-700" strokeWidth={2} />
-                      <span>Texto copiado</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" strokeWidth={1.75} />
-                      <span>Copiar resumen</span>
-                    </>
-                  )}
-                </button>
+                {!syncedToCloud && (
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#18181B] text-[#18181B] hover:bg-[#F5F4F0] text-sm font-medium transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-700" strokeWidth={2} />
+                        <span>Texto copiado</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Copiar resumen</span>
+                      </>
+                    )}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleResetAndClose}

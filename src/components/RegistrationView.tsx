@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
-import { UserProfile } from '../types';
+import { ArrowRight, Loader2, MapPin, ShieldCheck } from 'lucide-react';
 
 interface RegistrationViewProps {
-  onRegister: (profile: UserProfile) => void;
+  onRegister: (input: {
+    nombre: string;
+    telefono: string;
+    email: string;
+  }) => Promise<void>;
   totalBusinesses: number;
 }
 
@@ -14,6 +17,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
   const [nombre, setNombre] = useState('');
   const [telefono, setTelefono] = useState('');
   const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<{
     nombre?: string;
     telefono?: string;
@@ -43,16 +47,20 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate() || submitting) return;
 
-    onRegister({
-      nombre: nombre.trim(),
-      telefono: telefono.trim(),
-      email: email.trim().toLowerCase(),
-      registeredAt: new Date().toISOString(),
-    });
+    setSubmitting(true);
+    try {
+      await onRegister({
+        nombre: nombre.trim(),
+        telefono: telefono.trim(),
+        email: email.trim().toLowerCase(),
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -121,6 +129,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                 id="reg-nombre"
                 type="text"
                 autoComplete="name"
+                disabled={submitting}
                 value={nombre}
                 onChange={(e) => {
                   setNombre(e.target.value);
@@ -149,6 +158,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                 id="reg-telefono"
                 type="tel"
                 autoComplete="tel"
+                disabled={submitting}
                 value={telefono}
                 onChange={(e) => {
                   setTelefono(e.target.value);
@@ -178,6 +188,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                 id="reg-email"
                 type="email"
                 autoComplete="email"
+                disabled={submitting}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -197,18 +208,28 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
 
             <button
               type="submit"
-              className="w-full mt-2 bg-[#18181B] hover:bg-[#27272A] active:scale-[0.995] text-[#FAFAF8] font-medium text-sm py-3.5 px-5 rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              disabled={submitting}
+              className="w-full mt-2 bg-[#18181B] hover:bg-[#27272A] disabled:opacity-70 active:scale-[0.995] text-[#FAFAF8] font-medium text-sm py-3.5 px-5 rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Ingresar a El Talar Come</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.75} />
+                  <span>Ingresando...</span>
+                </>
+              ) : (
+                <>
+                  <span>Ingresar a El Talar Come</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                </>
+              )}
             </button>
           </form>
 
           <div className="mt-6 flex items-start gap-2.5 text-xs text-[#78716C] leading-relaxed">
             <ShieldCheck className="w-4 h-4 text-[#78716C] shrink-0 mt-0.5" strokeWidth={1.5} />
             <p>
-              Tus datos se guardan localmente en tu navegador para mantener tu sesión
-              iniciada de forma predeterminada cada vez que abras la aplicación.
+              Tu sesión se mantiene iniciada automáticamente. Si ya te registraste en otro
+              dispositivo con el mismo correo, tus favoritos se sincronizarán al ingresar.
             </p>
           </div>
         </div>

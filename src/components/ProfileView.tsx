@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   Check,
   Download,
+  Loader2,
   LogOut,
   Mail,
   Phone,
@@ -15,7 +16,9 @@ interface ProfileViewProps {
   user: UserProfile;
   canInstall: boolean;
   onInstall: () => void;
-  onUpdateProfile: (profile: UserProfile) => void;
+  onUpdateProfile: (
+    profile: UserProfile
+  ) => Promise<{ syncedToCloud: boolean; error?: string }>;
   onOpenSuggest: () => void;
   onLogout: () => void;
 }
@@ -31,12 +34,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const [nombre, setNombre] = useState(user.nombre);
   const [telefono, setTelefono] = useState(user.telefono);
   const [email, setEmail] = useState(user.email);
+  const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (saving) return;
+
     if (nombre.trim().length < 2) {
       setError('Ingresá tu nombre completo.');
       return;
@@ -51,14 +57,23 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     }
 
     setError(null);
-    onUpdateProfile({
-      ...user,
-      nombre: nombre.trim(),
-      telefono: telefono.trim(),
-      email: email.trim().toLowerCase(),
-    });
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 2600);
+    setSaving(true);
+    try {
+      const result = await onUpdateProfile({
+        ...user,
+        nombre: nombre.trim(),
+        telefono: telefono.trim(),
+        email: email.trim().toLowerCase(),
+      });
+      if (result.error) {
+        setError(result.error);
+        return;
+      }
+      setSavedNotice(true);
+      setTimeout(() => setSavedNotice(false), 2600);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -90,6 +105,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <input
             id="prof-nombre"
             type="text"
+            disabled={saving}
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#18181B] outline-none transition-colors"
@@ -107,6 +123,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <input
             id="prof-telefono"
             type="tel"
+            disabled={saving}
             value={telefono}
             onChange={(e) => setTelefono(e.target.value)}
             className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#18181B] outline-none transition-colors"
@@ -124,6 +141,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <input
             id="prof-email"
             type="email"
+            disabled={saving}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#18181B] outline-none transition-colors"
@@ -135,9 +153,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <div className="pt-2 flex items-center justify-between gap-4">
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-medium transition-colors cursor-pointer"
+            disabled={saving}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] disabled:opacity-70 text-white text-sm font-medium transition-colors cursor-pointer"
           >
-            Guardar cambios
+            {saving && <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.75} />}
+            <span>{saving ? 'Guardando...' : 'Guardar cambios'}</span>
           </button>
 
           {savedNotice && (

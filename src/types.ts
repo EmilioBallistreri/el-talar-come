@@ -21,6 +21,7 @@ export interface TimeRange {
 export type WeeklySchedule = Partial<Record<0 | 1 | 2 | 3 | 4 | 5 | 6, TimeRange[]>>;
 
 export interface UserProfile {
+  id?: string;
   nombre: string;
   telefono: string;
   email: string;

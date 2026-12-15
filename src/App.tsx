@@ -1,12 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BUSINESSES } from './data/businesses';
+import { isSupabaseConfigured } from './lib/supabase';
+import {
+  registerOrSyncUser,
+  syncUserFavorites,
+  updateUserProfile,
+} from './services/userService';
 import { AppView, Business, MealCategory, UserProfile } from './types';
 import {
   clearUserProfile,
   loadFavorites,
   loadUserProfile,
-  saveFavorites,
-  saveUserProfile,
 } from './utils/storage';
 import { RegistrationView } from './components/RegistrationView';
 import { Header } from './components/Header';
@@ -99,6 +103,25 @@ export const App: React.FC = () => {
     useState<BeforeInstallPromptEvent | null>(null);
   const didPushModalRef = useRef(false);
 
+  // If an existing user registered locally before Supabase was enabled, silently sync them
+  useEffect(() => {
+    if (!isSupabaseConfigured || !user || user.id) return;
+    let cancelled = false;
+    registerOrSyncUser({
+      nombre: user.nombre,
+      telefono: user.telefono,
+      email: user.email,
+    }).then((res) => {
+      if (!cancelled && res.syncedToCloud) {
+        setUser(res.profile);
+        setFavorites(res.favorites);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
   // Sync browser Back/Forward buttons & mobile back gesture with app views & modal
   useEffect(() => {
     const handlePopState = () => {
@@ -146,9 +169,14 @@ export const App: React.FC = () => {
     []
   );
 
-  const handleRegister = (profile: UserProfile) => {
-    saveUserProfile(profile);
-    setUser(profile);
+  const handleRegister = async (input: {
+    nombre: string;
+    telefono: string;
+    email: string;
+  }) => {
+    const res = await registerOrSyncUser(input);
+    setUser(res.profile);
+    setFavorites(res.favorites);
     // Preserve deep-linked business if user opened a shared link before registering
     if (!selectedBusiness) {
       pushRoute('inicio', null, null);
@@ -156,9 +184,12 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleUpdateProfile = (profile: UserProfile) => {
-    saveUserProfile(profile);
-    setUser(profile);
+  const handleUpdateProfile = async (profile: UserProfile) => {
+    const res = await updateUserProfile(profile);
+    if (!res.error) {
+      setUser(res.profile);
+    }
+    return { syncedToCloud: res.syncedToCloud, error: res.error };
   };
 
   const handleLogout = () => {
@@ -172,7 +203,7 @@ export const App: React.FC = () => {
       const next = prev.includes(businessId)
         ? prev.filter((id) => id !== businessId)
         : [...prev, businessId];
-      saveFavorites(next);
+      void syncUserFavorites(user?.id, next);
       return next;
     });
   };
