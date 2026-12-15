@@ -40,36 +40,43 @@ export function saveFavorites(ids: string[]): void {
   localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(ids));
 }
 
-export function getSuggestedCategoryByTime(): {
+export function getSuggestedCategoryByTime(now: Date = new Date()): {
   category: MealCategory;
   greeting: string;
   label: string;
 } {
-  const hour = new Date().getHours();
+  const hour = now.getHours();
+  const greeting =
+    hour >= 6 && hour < 12
+      ? 'Buen día'
+      : hour >= 12 && hour < 20
+      ? 'Buenas tardes'
+      : 'Buenas noches';
+
   if (hour >= 6 && hour < 11) {
     return {
       category: 'desayunos',
-      greeting: 'Buen día',
+      greeting,
       label: 'Ideal para desayunar ahora',
     };
   }
   if (hour >= 11 && hour < 16) {
     return {
       category: 'almuerzos',
-      greeting: 'Buenas tardes',
+      greeting,
       label: 'Opciones para el almuerzo',
     };
   }
   if (hour >= 16 && hour < 20) {
     return {
       category: 'meriendas',
-      greeting: 'Buenas tardes',
+      greeting,
       label: 'Momento de merienda',
     };
   }
   return {
     category: 'cenas',
-    greeting: 'Buenas noches',
+    greeting,
     label: 'Propuestas para cenar hoy',
   };
 }
@@ -84,4 +91,9 @@ export function buildWhatsAppUrl(whatsapp: string, businessName: string): string
     `Hola ${businessName}, te escribo desde la app El Talar Come para consultar por el menú y horarios.`
   );
   return `https://wa.me/${digits}?text=${text}`;
+}
+
+export function buildBusinessShareUrl(businessId: string): string {
+  const base = `${window.location.origin}${window.location.pathname}`;
+  return `${base}#comercio/${encodeURIComponent(businessId)}`;
 }

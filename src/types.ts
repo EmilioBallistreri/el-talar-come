@@ -9,6 +9,17 @@ export type ServiceMode = 'salon' | 'retiro' | 'delivery';
 
 export type AppView = 'inicio' | 'categoria' | 'explorar' | 'favoritos' | 'perfil';
 
+export type SortMode = 'destacados' | 'abiertos' | 'az';
+
+export interface TimeRange {
+  /** Format "HH:MM" in 24h; close <= open means past midnight (e.g. "01:00" or "00:00") */
+  open: string;
+  close: string;
+}
+
+/** Map of JS day of week (0 = Domingo, 1 = Lunes, ..., 6 = Sábado) to opening intervals */
+export type WeeklySchedule = Partial<Record<0 | 1 | 2 | 3 | 4 | 5 | 6, TimeRange[]>>;
+
 export interface UserProfile {
   nombre: string;
   telefono: string;
@@ -32,6 +43,7 @@ export interface Business {
   address: string;
   zone: string;
   hours: string;
+  schedule?: WeeklySchedule;
   phone?: string;
   whatsapp?: string;
   description: string;

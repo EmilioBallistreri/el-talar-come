@@ -70,6 +70,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 1335',
     zone: 'El Talar, Mendiolaza',
     hours: 'Todos los días de 07:00 a 20:00 hs',
+    schedule: {
+      0: [{ open: '07:00', close: '20:00' }],
+      1: [{ open: '07:00', close: '20:00' }],
+      2: [{ open: '07:00', close: '20:00' }],
+      3: [{ open: '07:00', close: '20:00' }],
+      4: [{ open: '07:00', close: '20:00' }],
+      5: [{ open: '07:00', close: '20:00' }],
+      6: [{ open: '07:00', close: '20:00' }],
+    },
     description:
       'Un clásico referente de El Talar para desayunar, merendar o resolver un almuerzo liviano. Cuenta con amplio salón interior y mesas al aire libre en entorno serrano, café de calidad, pastelería y opciones sin TACC.',
     specialties: [
@@ -93,6 +102,13 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 2422',
     zone: 'El Talar, Mendiolaza',
     hours: 'Mié a Vie 07:00–12:30 y 17:00–21:00 · Sáb 08:00–13:00 y 18:30–21:00 · Dom 08:00–13:00 hs',
+    schedule: {
+      0: [{ open: '08:00', close: '13:00' }],
+      3: [{ open: '07:00', close: '12:30' }, { open: '17:00', close: '21:00' }],
+      4: [{ open: '07:00', close: '12:30' }, { open: '17:00', close: '21:00' }],
+      5: [{ open: '07:00', close: '12:30' }, { open: '17:00', close: '21:00' }],
+      6: [{ open: '08:00', close: '13:00' }, { open: '18:30', close: '21:00' }],
+    },
     phone: '+54 351 212-2465',
     whatsapp: '5493512122465',
     description:
@@ -117,6 +133,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 3611',
     zone: 'El Talar, Mendiolaza',
     hours: 'Lun a Mié 08:00–23:00 · Jue y Dom 08:00–23:30 · Vie y Sáb 08:00–00:30 hs',
+    schedule: {
+      0: [{ open: '08:00', close: '23:30' }],
+      1: [{ open: '08:00', close: '23:00' }],
+      2: [{ open: '08:00', close: '23:00' }],
+      3: [{ open: '08:00', close: '23:00' }],
+      4: [{ open: '08:00', close: '23:30' }],
+      5: [{ open: '08:00', close: '00:30' }],
+      6: [{ open: '08:00', close: '00:30' }],
+    },
     phone: '+54 3543 60-7890',
     whatsapp: '5493543607890',
     description:
@@ -164,6 +189,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 3155, Local 2',
     zone: 'El Talar, Mendiolaza',
     hours: 'Todos los días de 12:00 a 00:00 hs',
+    schedule: {
+      0: [{ open: '12:00', close: '00:00' }],
+      1: [{ open: '12:00', close: '00:00' }],
+      2: [{ open: '12:00', close: '00:00' }],
+      3: [{ open: '12:00', close: '00:00' }],
+      4: [{ open: '12:00', close: '00:00' }],
+      5: [{ open: '12:00', close: '00:00' }],
+      6: [{ open: '12:00', close: '00:00' }],
+    },
     description:
       'Sucursal de El Talar con toda la línea de helados por kilo, cucuruchos, tortas heladas, postres, bombones y congelados Frizzio para la sobremesa o la tarde.',
     specialties: [
@@ -186,6 +220,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 3739 / Lavanda 190',
     zone: 'El Talar, Mendiolaza',
     hours: 'Todos los días de 12:00 a 00:00 hs',
+    schedule: {
+      0: [{ open: '12:00', close: '00:00' }],
+      1: [{ open: '12:00', close: '00:00' }],
+      2: [{ open: '12:00', close: '00:00' }],
+      3: [{ open: '12:00', close: '00:00' }],
+      4: [{ open: '12:00', close: '00:00' }],
+      5: [{ open: '12:00', close: '00:00' }],
+      6: [{ open: '12:00', close: '00:00' }],
+    },
     phone: '+54 351 499-4472',
     description:
       'Tradicional cadena cordobesa de helados con presencia en El Talar y envío a barrios cerrados de Mendiolaza. Amplia variedad de cremas, chocolates especiales, frutales y postres familiares.',
@@ -209,6 +252,14 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Malvinas Argentinas 1675 (Paseo Paso a Nivel)',
     zone: 'Acceso El Talar · Mendiolaza',
     hours: 'Martes a Domingos de 12:00 a 00:00 hs',
+    schedule: {
+      0: [{ open: '12:00', close: '00:00' }],
+      2: [{ open: '12:00', close: '00:00' }],
+      3: [{ open: '12:00', close: '00:00' }],
+      4: [{ open: '12:00', close: '00:00' }],
+      5: [{ open: '12:00', close: '00:00' }],
+      6: [{ open: '12:00', close: '00:00' }],
+    },
     description:
       'Reconocida heladería artesanal de estilo italiano instalada en el paseo gastronómico Paso a Nivel, a minutos de Av. Tissera. Gelato elaborado con materias primas seleccionadas y patio al aire libre.',
     specialties: [
@@ -252,6 +303,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 4453',
     zone: 'El Talar, Mendiolaza',
     hours: 'Lun a Jue 17:00–21:00 · Vie y Sáb 10:00–14:00 y 17:00–21:00 · Dom 10:00–14:00 hs',
+    schedule: {
+      0: [{ open: '10:00', close: '14:00' }],
+      1: [{ open: '17:00', close: '21:00' }],
+      2: [{ open: '17:00', close: '21:00' }],
+      3: [{ open: '17:00', close: '21:00' }],
+      4: [{ open: '17:00', close: '21:00' }],
+      5: [{ open: '10:00', close: '14:00' }, { open: '17:00', close: '21:00' }],
+      6: [{ open: '10:00', close: '14:00' }, { open: '17:00', close: '21:00' }],
+    },
     phone: '+54 351 521-1940',
     whatsapp: '5493515211940',
     description:
@@ -276,6 +336,14 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 4195, Local 2',
     zone: 'El Talar, Mendiolaza',
     hours: 'Mar a Vie 09:30–13:00 y 17:00–21:30 · Sáb 10:00–13:30 y 17:00–21:30 · Dom 10:00–13:30 hs',
+    schedule: {
+      0: [{ open: '10:00', close: '13:30' }],
+      2: [{ open: '09:30', close: '13:00' }, { open: '17:00', close: '21:30' }],
+      3: [{ open: '09:30', close: '13:00' }, { open: '17:00', close: '21:30' }],
+      4: [{ open: '09:30', close: '13:00' }, { open: '17:00', close: '21:30' }],
+      5: [{ open: '09:30', close: '13:00' }, { open: '17:00', close: '21:30' }],
+      6: [{ open: '10:00', close: '13:30' }, { open: '17:00', close: '21:30' }],
+    },
     phone: '+54 351 295-0600',
     whatsapp: '5493512950600',
     description:
@@ -299,6 +367,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 4039',
     zone: 'El Talar, Mendiolaza',
     hours: 'Lunes a Domingos de 07:30 a 20:30 hs',
+    schedule: {
+      0: [{ open: '07:30', close: '20:30' }],
+      1: [{ open: '07:30', close: '20:30' }],
+      2: [{ open: '07:30', close: '20:30' }],
+      3: [{ open: '07:30', close: '20:30' }],
+      4: [{ open: '07:30', close: '20:30' }],
+      5: [{ open: '07:30', close: '20:30' }],
+      6: [{ open: '07:30', close: '20:30' }],
+    },
     description:
       'Panadería tradicional del corredor comercial de El Talar con horneado diario de pan fresco, criollos, facturas, bizcochos y masas para acompañar el mate o el café.',
     specialties: [
@@ -341,6 +418,14 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 150',
     zone: 'El Terrón / El Talar, Mendiolaza',
     hours: 'Martes a Domingos de 08:00 a 20:00 hs (se sugiere reserva)',
+    schedule: {
+      0: [{ open: '08:00', close: '20:00' }],
+      2: [{ open: '08:00', close: '20:00' }],
+      3: [{ open: '08:00', close: '20:00' }],
+      4: [{ open: '08:00', close: '20:00' }],
+      5: [{ open: '08:00', close: '20:00' }],
+      6: [{ open: '08:00', close: '20:00' }],
+    },
     phone: '+54 3547 63-0772',
     whatsapp: '5493547630772',
     description:
@@ -365,6 +450,12 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 50',
     zone: 'El Talar, Mendiolaza',
     hours: 'Jue y Vie 20:00–00:00 · Sáb 12:00–16:00 y 20:00–01:00 · Dom 12:00–16:00 hs',
+    schedule: {
+      0: [{ open: '12:00', close: '16:00' }],
+      4: [{ open: '20:00', close: '00:00' }],
+      5: [{ open: '20:00', close: '00:00' }],
+      6: [{ open: '12:00', close: '16:00' }, { open: '20:00', close: '01:00' }],
+    },
     phone: '+54 351 214-3151',
     whatsapp: '5493517624790',
     description:
@@ -390,6 +481,13 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 628',
     zone: 'El Talar, Mendiolaza',
     hours: 'Miércoles a Domingos de 08:00 a 23:55 hs',
+    schedule: {
+      0: [{ open: '08:00', close: '23:55' }],
+      3: [{ open: '08:00', close: '23:55' }],
+      4: [{ open: '08:00', close: '23:55' }],
+      5: [{ open: '08:00', close: '23:55' }],
+      6: [{ open: '08:00', close: '23:55' }],
+    },
     phone: '+54 351 852-3717',
     whatsapp: '5493518523717',
     description:
@@ -460,6 +558,14 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 3155',
     zone: 'El Talar, Mendiolaza',
     hours: 'Mar a Jue y Dom 17:00–01:00 · Vie y Sáb 17:00–02:00 hs',
+    schedule: {
+      0: [{ open: '17:00', close: '01:00' }],
+      2: [{ open: '17:00', close: '01:00' }],
+      3: [{ open: '17:00', close: '01:00' }],
+      4: [{ open: '17:00', close: '01:00' }],
+      5: [{ open: '17:00', close: '02:00' }],
+      6: [{ open: '17:00', close: '02:00' }],
+    },
     phone: '+54 3543 51-2248',
     whatsapp: '5493543512248',
     description:
@@ -484,6 +590,13 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 1987',
     zone: 'El Talar, Mendiolaza',
     hours: 'Miércoles a Domingos desde las 19:30 hs',
+    schedule: {
+      0: [{ open: '19:30', close: '00:00' }],
+      3: [{ open: '19:30', close: '00:00' }],
+      4: [{ open: '19:30', close: '00:00' }],
+      5: [{ open: '19:30', close: '00:30' }],
+      6: [{ open: '19:30', close: '00:30' }],
+    },
     phone: '+54 3543 65-2500',
     whatsapp: '5493543652500',
     description:
@@ -507,6 +620,15 @@ export const BUSINESSES: Business[] = [
     address: 'Av. Martín Tissera 4039',
     zone: 'El Talar, Mendiolaza',
     hours: 'Lun y Dom 19:30–00:00 · Mar a Vie 12:00–15:00 y 19:30–00:00 · Sáb 13:00–15:00 y 19:30–00:00 hs',
+    schedule: {
+      0: [{ open: '19:30', close: '00:00' }],
+      1: [{ open: '19:30', close: '00:00' }],
+      2: [{ open: '12:00', close: '15:00' }, { open: '19:30', close: '00:00' }],
+      3: [{ open: '12:00', close: '15:00' }, { open: '19:30', close: '00:00' }],
+      4: [{ open: '12:00', close: '15:00' }, { open: '19:30', close: '00:00' }],
+      5: [{ open: '12:00', close: '15:00' }, { open: '19:30', close: '00:00' }],
+      6: [{ open: '13:00', close: '15:00' }, { open: '19:30', close: '00:00' }],
+    },
     phone: '+54 3543 61-5485',
     whatsapp: '5493543615485',
     description:

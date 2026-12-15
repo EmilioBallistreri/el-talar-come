@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BUSINESSES } from './data/businesses';
 import { AppView, Business, MealCategory, UserProfile } from './types';
 import {
@@ -15,20 +15,113 @@ import { CategoryHome } from './components/CategoryHome';
 import { BusinessListView } from './components/BusinessListView';
 import { BusinessDetailModal } from './components/BusinessDetailModal';
 import { ProfileView } from './components/ProfileView';
+import { SuggestBusinessModal } from './components/SuggestBusinessModal';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+const VALID_CATEGORIES: MealCategory[] = [
+  'desayunos',
+  'almuerzos',
+  'meriendas',
+  'cenas',
+  'postres',
+];
+
+interface ParsedRoute {
+  view: AppView;
+  category: MealCategory | null;
+  businessId: string | null;
+}
+
+function parseHashRoute(hash: string): ParsedRoute {
+  const clean = hash.replace(/^#\/?/, '').trim();
+  if (!clean || clean === 'inicio') {
+    return { view: 'inicio', category: null, businessId: null };
+  }
+
+  const parts = clean.split('/').map(decodeURIComponent);
+
+  if (parts[0] === 'comercio' && parts[1]) {
+    return { view: 'explorar', category: null, businessId: parts[1] };
+  }
+
+  if (parts[0] === 'categoria' && VALID_CATEGORIES.includes(parts[1] as MealCategory)) {
+    const bizIdx = parts.indexOf('comercio');
+    return {
+      view: 'categoria',
+      category: parts[1] as MealCategory,
+      businessId: bizIdx !== -1 && parts[bizIdx + 1] ? parts[bizIdx + 1] : null,
+    };
+  }
+
+  if (parts[0] === 'explorar' || parts[0] === 'favoritos' || parts[0] === 'perfil') {
+    const bizIdx = parts.indexOf('comercio');
+    return {
+      view: parts[0],
+      category: null,
+      businessId: bizIdx !== -1 && parts[bizIdx + 1] ? parts[bizIdx + 1] : null,
+    };
+  }
+
+  return { view: 'inicio', category: null, businessId: null };
+}
+
+function buildHash(view: AppView, category: MealCategory | null, businessId: string | null): string {
+  let base = '#inicio';
+  if (view === 'categoria' && category) {
+    base = `#categoria/${encodeURIComponent(category)}`;
+  } else if (view !== 'inicio') {
+    base = `#${view}`;
+  }
+  return businessId ? `${base}/comercio/${encodeURIComponent(businessId)}` : base;
+}
+
 export const App: React.FC = () => {
+  const initialRoute = parseHashRoute(window.location.hash);
+
   const [user, setUser] = useState<UserProfile | null>(() => loadUserProfile());
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
-  const [currentView, setCurrentView] = useState<AppView>('inicio');
-  const [activeCategory, setActiveCategory] = useState<MealCategory | null>(null);
-  const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null);
+  const [currentView, setCurrentView] = useState<AppView>(initialRoute.view);
+  const [activeCategory, setActiveCategory] = useState<MealCategory | null>(
+    initialRoute.category
+  );
+  const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(() =>
+    initialRoute.businessId
+      ? BUSINESSES.find((b) => b.id === initialRoute.businessId) ?? null
+      : null
+  );
+  const [autoFocusSearch, setAutoFocusSearch] = useState(false);
+  const [isSuggestOpen, setIsSuggestOpen] = useState(false);
   const [installPrompt, setInstallPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
+  const didPushModalRef = useRef(false);
+
+  // Sync browser Back/Forward buttons & mobile back gesture with app views & modal
+  useEffect(() => {
+    const handlePopState = () => {
+      const parsed = parseHashRoute(window.location.hash);
+      setCurrentView(parsed.view);
+      setActiveCategory(parsed.category);
+      if (!parsed.businessId) {
+        didPushModalRef.current = false;
+      }
+      setSelectedBusiness(
+        parsed.businessId
+          ? BUSINESSES.find((b) => b.id === parsed.businessId) ?? null
+          : null
+      );
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
+  }, []);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -39,10 +132,27 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
+  const pushRoute = useCallback(
+    (view: AppView, category: MealCategory | null, business: Business | null) => {
+      setCurrentView(view);
+      setActiveCategory(category);
+      setSelectedBusiness(business);
+
+      const nextHash = buildHash(view, category, business ? business.id : null);
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+    },
+    []
+  );
+
   const handleRegister = (profile: UserProfile) => {
     saveUserProfile(profile);
     setUser(profile);
-    setCurrentView('inicio');
+    // Preserve deep-linked business if user opened a shared link before registering
+    if (!selectedBusiness) {
+      pushRoute('inicio', null, null);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -54,8 +164,7 @@ export const App: React.FC = () => {
   const handleLogout = () => {
     clearUserProfile();
     setUser(null);
-    setCurrentView('inicio');
-    setActiveCategory(null);
+    pushRoute('inicio', null, null);
   };
 
   const handleToggleFavorite = (businessId: string) => {
@@ -69,22 +178,37 @@ export const App: React.FC = () => {
   };
 
   const handleNavigate = (view: AppView) => {
-    setCurrentView(view);
-    if (view !== 'categoria') {
-      setActiveCategory(null);
-    }
+    pushRoute(view, view === 'categoria' ? activeCategory : null, null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectCategory = (category: MealCategory) => {
-    setActiveCategory(category);
-    setCurrentView('categoria');
+    pushRoute('categoria', category, null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenExplore = (focusSearch = false) => {
+    setAutoFocusSearch(focusSearch);
+    pushRoute('explorar', null, null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleChangeCategoryInList = (category: MealCategory | null) => {
-    setActiveCategory(category);
-    setCurrentView(category ? 'categoria' : 'explorar');
+    pushRoute(category ? 'categoria' : 'explorar', category, null);
+  };
+
+  const handleSelectBusiness = (business: Business) => {
+    didPushModalRef.current = true;
+    pushRoute(currentView, activeCategory, business);
+  };
+
+  const handleCloseBusinessModal = () => {
+    if (didPushModalRef.current) {
+      didPushModalRef.current = false;
+      window.history.back();
+    } else {
+      pushRoute(currentView, activeCategory, null);
+    }
   };
 
   const handleInstall = async () => {
@@ -114,6 +238,7 @@ export const App: React.FC = () => {
         canInstall={installPrompt !== null}
         onInstall={handleInstall}
         onNavigate={handleNavigate}
+        onQuickSearch={() => handleOpenExplore(true)}
       />
 
       <main className="flex-1">
@@ -122,7 +247,8 @@ export const App: React.FC = () => {
             user={user}
             businesses={BUSINESSES}
             onSelectCategory={handleSelectCategory}
-            onOpenExplore={() => handleNavigate('explorar')}
+            onOpenExplore={handleOpenExplore}
+            onOpenSuggest={() => setIsSuggestOpen(true)}
           />
         )}
 
@@ -134,10 +260,12 @@ export const App: React.FC = () => {
             activeCategory={currentView === 'favoritos' ? null : activeCategory}
             businesses={BUSINESSES}
             favorites={favorites}
+            autoFocusSearch={autoFocusSearch}
+            onAutoFocusConsumed={() => setAutoFocusSearch(false)}
             onBackHome={() => handleNavigate('inicio')}
             onSelectCategory={handleChangeCategoryInList}
             onToggleFavorite={handleToggleFavorite}
-            onSelectBusiness={setSelectedBusiness}
+            onSelectBusiness={handleSelectBusiness}
           />
         )}
 
@@ -147,15 +275,25 @@ export const App: React.FC = () => {
             canInstall={installPrompt !== null}
             onInstall={handleInstall}
             onUpdateProfile={handleUpdateProfile}
+            onOpenSuggest={() => setIsSuggestOpen(true)}
             onLogout={handleLogout}
           />
         )}
       </main>
 
       <footer className="hidden md:block border-t border-[#E7E5E0] bg-[#FAFAF8]">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 flex items-center justify-between text-xs text-[#78716C]">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 flex items-center justify-between gap-4 text-xs text-[#78716C]">
           <span>El Talar Come · Guía gastronómica de El Talar de Mendiolaza</span>
-          <span>Av. Martín Tissera y alrededores · Córdoba, Argentina</span>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => setIsSuggestOpen(true)}
+              className="hover:text-[#18181B] underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Sugerir comercio o reportar cambio
+            </button>
+            <span>Av. Martín Tissera y alrededores · Córdoba</span>
+          </div>
         </div>
       </footer>
 
@@ -170,8 +308,14 @@ export const App: React.FC = () => {
         isFavorite={
           selectedBusiness ? favorites.includes(selectedBusiness.id) : false
         }
-        onClose={() => setSelectedBusiness(null)}
+        onClose={handleCloseBusinessModal}
         onToggleFavorite={handleToggleFavorite}
+      />
+
+      <SuggestBusinessModal
+        isOpen={isSuggestOpen}
+        user={user}
+        onClose={() => setIsSuggestOpen(false)}
       />
     </div>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Heart, Compass, Home, User } from 'lucide-react';
+import { Download, Heart, Compass, Home, Search, User } from 'lucide-react';
 import { AppView, UserProfile } from '../types';
 
 interface HeaderProps {
@@ -9,6 +9,7 @@ interface HeaderProps {
   canInstall: boolean;
   onInstall: () => void;
   onNavigate: (view: AppView) => void;
+  onQuickSearch: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -18,6 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
   canInstall,
   onInstall,
   onNavigate,
+  onQuickSearch,
 }) => {
   const firstName = user.nombre.split(' ')[0];
 
@@ -33,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FAFAF8]/90 backdrop-blur-md border-b border-[#E7E5E0]">
+    <header className="sticky top-0 z-30 bg-[#FAFAF8]/90 backdrop-blur-md border-b border-[#E7E5E0] pt-safe">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <button
@@ -89,14 +91,26 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onQuickSearch}
+            title="Buscar comercios o platos"
+            aria-label="Buscar comercios o platos"
+            className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg border border-[#E7E5E0] bg-white hover:border-[#A8A29E] text-[#57534E] hover:text-[#18181B] transition-colors cursor-pointer"
+          >
+            <Search className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Buscar</span>
+          </button>
+
           {canInstall && (
             <button
+              type="button"
               onClick={onInstall}
               className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg border border-[#D6D3CD] bg-white hover:bg-[#F5F4F0] text-[#18181B] transition-colors cursor-pointer"
               title="Instalar aplicación en este dispositivo"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span className="hidden sm:inline">Instalar app</span>
+              <span>Instalar</span>
             </button>
           )}
 

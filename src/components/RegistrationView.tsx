@@ -71,7 +71,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
 
           <p className="mt-5 text-[#A8A29E] text-base sm:text-lg leading-relaxed max-w-md font-normal">
             La guía gastronómica de tu barrio. Descubrí dónde desayunar, almorzar,
-            merendar o cenar a lo largo de El Talar de Mendiolaza en un solo lugar.
+            merendar, cenar o elegir un postre a lo largo de El Talar de Mendiolaza en un solo lugar.
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                   if (errors.nombre) setErrors((prev) => ({ ...prev, nombre: undefined }));
                 }}
                 placeholder="Ej. Martín Gómez"
-                className={`w-full bg-white border rounded-lg px-4 py-3 text-sm text-[#18181B] placeholder:text-[#A8A29E] outline-none transition-colors ${
+                className={`w-full bg-white border rounded-lg px-4 py-3 text-base sm:text-sm text-[#18181B] placeholder:text-[#A8A29E] outline-none transition-colors ${
                   errors.nombre
                     ? 'border-red-600 focus:border-red-700'
                     : 'border-[#E7E5E0] focus:border-[#18181B]'
@@ -156,7 +156,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                     setErrors((prev) => ({ ...prev, telefono: undefined }));
                 }}
                 placeholder="Ej. 351 123 4567"
-                className={`w-full bg-white border rounded-lg px-4 py-3 text-sm text-[#18181B] placeholder:text-[#A8A29E] outline-none transition-colors ${
+                className={`w-full bg-white border rounded-lg px-4 py-3 text-base sm:text-sm text-[#18181B] placeholder:text-[#A8A29E] outline-none transition-colors ${
                   errors.telefono
                     ? 'border-red-600 focus:border-red-700'
                     : 'border-[#E7E5E0] focus:border-[#18181B]'
@@ -184,7 +184,7 @@ export const RegistrationView: React.FC<RegistrationViewProps> = ({
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                 }}
                 placeholder="Ej. martin@correo.com"
-                className={`w-full bg-white border rounded-lg px-4 py-3 text-sm text-[#18181B] placeholder:text-[#A8A29E] outline-none transition-colors ${
+                className={`w-full bg-white border rounded-lg px-4 py-3 text-base sm:text-sm text-[#18181B] placeholder:text-[#A8A29E] outline-none transition-colors ${
                   errors.email
                     ? 'border-red-600 focus:border-red-700'
                     : 'border-[#E7E5E0] focus:border-[#18181B]'

@@ -5,6 +5,7 @@ import {
   LogOut,
   Mail,
   Phone,
+  PlusCircle,
   Smartphone,
   User,
 } from 'lucide-react';
@@ -15,6 +16,7 @@ interface ProfileViewProps {
   canInstall: boolean;
   onInstall: () => void;
   onUpdateProfile: (profile: UserProfile) => void;
+  onOpenSuggest: () => void;
   onLogout: () => void;
 }
 
@@ -23,12 +25,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   canInstall,
   onInstall,
   onUpdateProfile,
+  onOpenSuggest,
   onLogout,
 }) => {
   const [nombre, setNombre] = useState(user.nombre);
   const [telefono, setTelefono] = useState(user.telefono);
   const [email, setEmail] = useState(user.email);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSave = (e: React.FormEvent) => {
@@ -88,7 +92,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             type="text"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
-            className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-sm text-[#18181B] outline-none transition-colors"
+            className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#18181B] outline-none transition-colors"
           />
         </div>
 
@@ -105,7 +109,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             type="tel"
             value={telefono}
             onChange={(e) => setTelefono(e.target.value)}
-            className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-sm text-[#18181B] outline-none transition-colors"
+            className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#18181B] outline-none transition-colors"
           />
         </div>
 
@@ -122,7 +126,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-sm text-[#18181B] outline-none transition-colors"
+            className="w-full bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#18181B] rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#18181B] outline-none transition-colors"
           />
         </div>
 
@@ -145,6 +149,31 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       </form>
 
+      {/* Suggest Business Card */}
+      <div className="mt-6 bg-white border border-[#E7E5E0] rounded-xl p-6">
+        <div className="flex items-start gap-3.5">
+          <div className="w-9 h-9 rounded-lg bg-[#F5F4F0] text-[#18181B] flex items-center justify-center shrink-0">
+            <PlusCircle className="w-4 h-4" strokeWidth={1.6} />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-sm font-medium text-[#18181B]">
+              Sugerir un comercio o reportar un cambio
+            </h2>
+            <p className="text-xs sm:text-sm text-[#57534E] mt-1 leading-relaxed">
+              ¿Falta algún local de comida en El Talar o cambió un horario o teléfono?
+              Enviá tu sugerencia para mantener la guía siempre actualizada.
+            </p>
+            <button
+              type="button"
+              onClick={onOpenSuggest}
+              className="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white text-xs font-medium transition-colors cursor-pointer"
+            >
+              <span>Enviar sugerencia</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* Install PWA Info */}
       <div className="mt-6 bg-white border border-[#E7E5E0] rounded-xl p-6">
         <div className="flex items-start gap-3.5">
@@ -157,7 +186,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             </h2>
             <p className="text-xs sm:text-sm text-[#57534E] mt-1 leading-relaxed">
               El Talar Come funciona como aplicación instalable (PWA). En Chrome o Edge
-              podés tocar <strong>Instalar aplicación</strong>, y en iPhone elegir{' '}
+              podés tocar <strong>Instalar</strong>, y en iPhone elegir{' '}
               <strong>Compartir → Agregar a pantalla de inicio</strong>.
             </p>
             {canInstall && (
@@ -174,16 +203,40 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       </div>
 
-      {/* Sign out */}
+      {/* Sign out with 2-step confirmation */}
       <div className="mt-6 flex justify-end">
-        <button
-          type="button"
-          onClick={onLogout}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium text-[#78716C] hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
-        >
-          <LogOut className="w-4 h-4" strokeWidth={1.6} />
-          <span>Cerrar sesión en este dispositivo</span>
-        </button>
+        {!confirmLogout ? (
+          <button
+            type="button"
+            onClick={() => setConfirmLogout(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium text-[#78716C] hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" strokeWidth={1.6} />
+            <span>Cerrar sesión en este dispositivo</span>
+          </button>
+        ) : (
+          <div className="w-full sm:w-auto bg-white border border-red-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <span className="text-xs text-[#18181B] font-medium">
+              ¿Seguro querés cerrar sesión en este dispositivo?
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmLogout(false)}
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-lg border border-[#E7E5E0] text-xs font-medium text-[#57534E] hover:text-[#18181B] cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-medium cursor-pointer"
+              >
+                Sí, cerrar sesión
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ interface BusinessLogoProps {
   src: string;
   name: string;
   fit?: 'cover' | 'contain' | 'zoom';
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'card' | 'xl';
   className?: string;
 }
 
@@ -12,6 +12,7 @@ const SIZE_CLASSES = {
   sm: 'w-11 h-11 rounded-xl',
   md: 'w-14 h-14 rounded-xl',
   lg: 'w-20 h-20 rounded-2xl',
+  card: 'w-20 h-20 sm:w-28 sm:h-28 rounded-2xl',
   xl: 'w-24 h-24 sm:w-28 sm:h-28 rounded-2xl',
 };
 
@@ -34,7 +35,7 @@ export const BusinessLogo: React.FC<BusinessLogoProps> = ({
 
   const imgFitClass =
     fit === 'contain'
-      ? 'w-full h-full object-contain p-2.5'
+      ? 'w-full h-full object-contain p-2 sm:p-2.5'
       : fit === 'zoom'
       ? 'w-full h-full object-cover scale-[1.55]'
       : 'w-full h-full object-cover';

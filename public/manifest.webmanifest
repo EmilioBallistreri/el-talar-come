@@ -1,8 +1,9 @@
 {
   "name": "El Talar Come",
   "short_name": "El Talar Come",
-  "description": "Guía gastronómica oficial de El Talar de Mendiolaza. Desayunos, almuerzos, meriendas y cenas.",
+  "description": "Guía gastronómica de El Talar de Mendiolaza. Desayunos, almuerzos, meriendas, cenas y postres.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FAFAF8",
   "theme_color": "#18181B",
@@ -10,10 +11,22 @@
   "lang": "es-AR",
   "icons": [
     {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

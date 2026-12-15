@@ -8,6 +8,7 @@ import {
   IceCreamCone,
   Search,
   MapPin,
+  PlusCircle,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/businesses';
 import { Business, MealCategory, UserProfile } from '../types';
@@ -17,7 +18,8 @@ interface CategoryHomeProps {
   user: UserProfile;
   businesses: Business[];
   onSelectCategory: (category: MealCategory) => void;
-  onOpenExplore: (initialQuery?: string) => void;
+  onOpenExplore: (autoFocusSearch?: boolean) => void;
+  onOpenSuggest: () => void;
 }
 
 const CATEGORY_ICONS: Record<MealCategory, React.ReactNode> = {
@@ -33,6 +35,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
   businesses,
   onSelectCategory,
   onOpenExplore,
+  onOpenSuggest,
 }) => {
   const firstName = user.nombre.split(' ')[0];
   const suggestion = getSuggestedCategoryByTime();
@@ -55,9 +58,9 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
           de El Talar de Mendiolaza con horarios, oferta y ubicación.
         </p>
 
-        {/* Quick Search Trigger */}
+        {/* Quick Search Trigger (auto-focuses input on Explorar!) */}
         <button
-          onClick={() => onOpenExplore('')}
+          onClick={() => onOpenExplore(true)}
           className="mt-6 w-full sm:max-w-md flex items-center gap-3 bg-white border border-[#E7E5E0] hover:border-[#A8A29E] rounded-lg px-4 py-3 text-sm text-[#78716C] transition-colors cursor-pointer text-left"
         >
           <Search className="w-4 h-4 text-[#78716C] shrink-0" strokeWidth={1.6} />
@@ -86,7 +89,7 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
               <button
                 key={category.id}
                 onClick={() => onSelectCategory(category.id)}
-                className={`group relative text-left bg-white border border-[#E7E5E0] hover:border-[#18181B] rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(24,24,27,0.05)] cursor-pointer flex flex-col justify-between ${
+                className={`group relative text-left bg-white border border-[#E7E5E0] hover:border-[#18181B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] focus-visible:ring-offset-2 rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(24,24,27,0.05)] cursor-pointer flex flex-col justify-between ${
                   isPostres ? 'sm:col-span-2 min-h-[168px]' : 'min-h-[196px]'
                 }`}
               >
@@ -155,12 +158,22 @@ export const CategoryHome: React.FC<CategoryHomeProps> = ({
           </div>
         </div>
 
-        <button
-          onClick={() => onOpenExplore('')}
-          className="shrink-0 px-4 py-2.5 rounded-lg border border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white text-xs font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer"
-        >
-          Ver directorio completo
-        </button>
+        <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+          <button
+            onClick={onOpenSuggest}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#E7E5E0] text-[#57534E] hover:border-[#18181B] hover:text-[#18181B] text-xs font-medium transition-colors cursor-pointer"
+          >
+            <PlusCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Sugerir comercio</span>
+          </button>
+
+          <button
+            onClick={() => onOpenExplore(false)}
+            className="px-4 py-2.5 rounded-lg border border-[#18181B] text-[#18181B] hover:bg-[#18181B] hover:text-white text-xs font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer"
+          >
+            Ver directorio completo
+          </button>
+        </div>
       </section>
     </div>
   );
